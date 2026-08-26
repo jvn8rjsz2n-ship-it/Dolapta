@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dolapta.com — for sale</title>
+<meta name="description" content="The domain dolapta.com is available for purchase. Enquiries: burak@black.com">
+<meta name="theme-color" content="#000000">
+
+<meta property="og:title" content="dolapta.com — for sale">
+<meta property="og:description" content="The domain dolapta.com is available for purchase.">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23000'/><circle cx='16' cy='16' r='5' fill='%23fff'/></svg>">
+
+<style>
+  :root {
+    --ink: #ffffff;
+    --ink-dim: #8a8a8a;
+    --ink-faint: #4a4a4a;
+    --bg: #000000;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(24px, 5vw, 56px);
+    min-height: 100svh;
+  }
+
+  main {
+    margin: auto 0;
+    max-width: 68rem;
+  }
+
+  .wordmark {
+    margin: 0;
+    font-size: clamp(2.6rem, 13.5vw, 10rem);
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 0.9;
+    word-break: break-word;
+  }
+
+  .wordmark .tld { color: var(--ink-faint); }
+
+  .lede {
+    margin: clamp(24px, 4vw, 44px) 0 0;
+    font-size: clamp(1rem, 2.2vw, 1.375rem);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--ink-dim);
+    max-width: 34ch;
+    line-height: 1.5;
+  }
+
+  .contact {
+    margin: clamp(20px, 3vw, 32px) 0 0;
+    font-size: clamp(1.125rem, 3vw, 2rem);
+    letter-spacing: -0.02em;
+  }
+
+  a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink-faint);
+    padding-bottom: 0.08em;
+    transition: border-color 180ms ease, opacity 180ms ease;
+  }
+
+  a:hover,
+  a:focus-visible { border-color: var(--ink); }
+
+  a:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 6px;
+    border-radius: 2px;
+  }
+
+  footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  footer a { border-bottom-color: transparent; color: var(--ink-faint); }
+  footer a:hover { color: var(--ink-dim); border-bottom-color: var(--ink-faint); }
+
+  /* quiet entrance */
+  main > * {
+    opacity: 0;
+    transform: translateY(10px);
+    animation: rise 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .wordmark { animation-delay: 60ms; }
+  .lede     { animation-delay: 200ms; }
+  .contact  { animation-delay: 320ms; }
+
+  @keyframes rise {
+    to { opacity: 1; transform: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    main > * { animation: none; opacity: 1; transform: none; }
+    a { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+  <main>
+    <h1 class="wordmark">dolapta<span class="tld">.com</span></h1>
+
+    <p class="lede">This domain is available to buy. Serious offers only.</p>
+
+    <p class="contact">
+      <a href="mailto:burak@black.com?subject=dolapta.com%20purchase%20enquiry">burak@black.com</a>
+    </p>
+  </main>
+
+  <footer>
+    <span>dolapta.com</span>
+    <span>Enquiries · <a href="mailto:burak@black.com">burak@black.com</a></span>
+  </footer>
+
+</body>
+</html>
