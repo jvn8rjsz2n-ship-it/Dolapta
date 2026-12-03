@@ -1,142 +1,554 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>dolapta.com — for sale</title>
-<meta name="description" content="The domain dolapta.com is available for purchase. Enquiries: burak@black.com">
-<meta name="theme-color" content="#000000">
-
-<meta property="og:title" content="dolapta.com — for sale">
-<meta property="og:description" content="The domain dolapta.com is available for purchase.">
-<meta property="og:type" content="website">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23000'/><circle cx='16' cy='16' r='5' fill='%23fff'/></svg>">
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>dolapta.com — Products</title>
+<meta name="description" content="dolapta.com: TowelTax, Enflasyon Arenası ve FayAtlas — Türkiye için bağımsız ürünler. Independent products about life in Türkiye, open for partners.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@700;900&family=Inter+Tight:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --ink: #ffffff;
-    --ink-dim: #8a8a8a;
-    --ink-faint: #4a4a4a;
-    --bg: #000000;
-  }
+/* VOICE occasion: a product launch, confident and quiet, motion carries the energy
+   IDEA a device-maker's launch site: each product is a glowing dot-matrix display you watch come alive
+   PICTURE a live particle display that morphs between the three product names, then one animated dot field per product
+   COLOUR fixed dark pastel: ground #0c0c10, peach #f0b49c, lilac #c4b0ec, sky #98c1e4, butter #efdc9a
+   TYPE Doto (dot-matrix display) + Inter Tight
+   LAYOUT laptop: full-bleed display, staggered statement beneath; products as full bands, name across the width, field + pitch below; phone stacks name, field, pitch */
+:root{color-scheme:dark;--bg:#0c0c10;--s1:#14141b;--s2:#1b1b24;--ink:#efedf3;--mute:#9a98a6;--line:#26262f;--peach:#f0b49c;--lilac:#c4b0ec;--sky:#98c1e4;--butter:#efdc9a;--rose:#e9a3b6}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font-family:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,128px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
 
-  * { box-sizing: border-box; }
+/* intro curtain */
+.intro{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;pointer-events:none;animation:out .6s ease 1s forwards}
+.intro i{width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--peach),var(--lilac),var(--sky),var(--butter),var(--peach));-webkit-mask:radial-gradient(circle,#0000 52%,#000 54%);mask:radial-gradient(circle,#0000 52%,#000 54%);animation:spin 1s linear infinite}
+@keyframes out{to{opacity:0;visibility:hidden}}
+@keyframes spin{to{rotate:1turn}}
 
-  html, body { height: 100%; }
+/* nav */
+nav{position:fixed;top:14px;left:50%;translate:-50% 0;z-index:20;display:flex;align-items:center;gap:4px;padding:6px;border-radius:40px;background:color-mix(in srgb,var(--s1) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);max-width:calc(100% - 24px)}
+.logo{display:flex;align-items:center;gap:8px;padding:0 14px 0 8px;min-height:40px;text-decoration:none;font-weight:600;white-space:nowrap}
+.logo i{width:22px;height:22px;border-radius:50%;flex:none;background:conic-gradient(var(--peach),var(--lilac),var(--sky),var(--butter),var(--peach));animation:spin 8s linear infinite}
+.logo span{color:var(--mute);font-weight:500}
+nav a.l{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:20px;text-decoration:none;color:var(--mute);font-size:15px;white-space:nowrap}
+nav a.l:hover,nav a.l:focus-visible{color:var(--ink);background:var(--s2);outline:none}
+nav a.go{background:var(--ink);color:var(--bg);font-weight:600}
+nav a.go:hover,nav a.go:focus-visible{background:var(--butter);color:var(--bg)}
+.lang{display:flex;padding:3px;border-radius:20px;background:var(--s2);border:1px solid var(--line);margin:0 2px}
+.lang button{min-width:40px;min-height:34px;padding:0 10px;border:0;border-radius:17px;background:transparent;color:var(--mute);font-size:13px;font-weight:600;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible{outline:2px solid var(--butter);outline-offset:1px}
 
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: "Helvetica Neue", Helvetica, Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: clamp(24px, 5vw, 56px);
-    min-height: 100svh;
-  }
+/* hero */
+.hero{position:relative;padding-top:88px}
+.screen{position:relative;height:clamp(280px,58svh,620px);margin:0 max(2vw,8px);border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 50% 110%,#1d1b2b,#0e0e14 60%);border:1px solid var(--line)}
+.screen canvas{position:absolute;inset:0;width:100%;height:100%}
+.now{position:absolute;left:20px;bottom:18px;display:flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border-radius:24px;background:rgba(12,12,16,.82);border:1px solid var(--line);font-size:14px;text-decoration:none}
+.now b{width:10px;height:10px;flex:none;border-radius:50%;background:var(--c,var(--peach));box-shadow:0 0 12px var(--c,var(--peach))}
+.count{position:absolute;right:20px;bottom:18px;display:flex;gap:6px}
+.count button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(12,12,16,.82);color:var(--mute);font-size:14px;font-weight:600;cursor:pointer}
+.count button[aria-pressed=true]{color:var(--bg);background:var(--c);border-color:var(--c)}
+.count button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.state{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(24px,5vw,80px);align-items:end;padding-top:clamp(40px,6vw,88px)}
+.state h1{font-size:clamp(40px,6.2vw,92px);font-weight:600}
+.state h1 span{display:block}
+.state h1 span:nth-child(2){padding-left:1.1em}
+.state h1 span:nth-child(3){padding-left:.4em;background:linear-gradient(90deg,var(--peach),var(--lilac) 45%,var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.state p{margin:0 0 20px;color:var(--mute);font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:28px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--s1);transition:background .25s,color .25s,border-color .25s}
+.btn.w{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover,.btn:focus-visible{background:var(--butter);color:var(--bg);border-color:var(--butter);outline:none}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
 
-  main {
-    margin: auto 0;
-    max-width: 68rem;
-  }
+/* marquee */
+.mq{overflow:hidden;border-block:1px solid var(--line);padding:18px 0;white-space:nowrap}
+.mq div{display:inline-flex;gap:48px;padding-right:48px;font:900 clamp(28px,4vw,52px)/1 Doto,monospace}
+.mq span:nth-child(4n+1){color:var(--peach)}.mq span:nth-child(4n+2){color:var(--mute)}.mq span:nth-child(4n+3){color:var(--lilac)}.mq span:nth-child(4n){color:var(--sky)}
+@media (prefers-reduced-motion:no-preference){.mq div{animation:mq 28s linear infinite}@keyframes mq{to{translate:-100% 0}}}
 
-  .wordmark {
-    margin: 0;
-    font-size: clamp(2.6rem, 13.5vw, 10rem);
-    font-weight: 700;
-    letter-spacing: -0.055em;
-    line-height: 0.9;
-    word-break: break-word;
-  }
+/* manifesto */
+.mf p{font-size:clamp(26px,3.6vw,48px);line-height:1.18;letter-spacing:-.02em;font-weight:500;margin:0;max-width:22em}
+.mf .w{transition:color .4s;color:#4a4956}
+.mf .w.on{color:var(--ink)}
 
-  .wordmark .tld { color: var(--ink-faint); }
+/* product */
+.pr{position:relative;border-top:1px solid var(--line);overflow:hidden}
+.pr::before{content:"";position:absolute;width:70vw;height:70vw;max-width:900px;max-height:900px;border-radius:50%;background:var(--c);opacity:.07;filter:blur(90px);top:10%;left:var(--gx,-20%);pointer-events:none}
+.pr .wrap{position:relative}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,48px)}
+.ph h2{font:900 clamp(48px,12vw,184px)/.82 Doto,monospace;color:var(--c);letter-spacing:-.02em}
+.ph a{font-size:15px;color:var(--mute);text-decoration:none;padding:10px 0;white-space:nowrap}
+.ph a:hover{color:var(--c)}
+.pg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.pr.flip .pg{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.pr.flip .fld{order:2}
+.fld{position:relative;border-radius:24px;overflow:hidden;background:#0f0f15;border:1px solid var(--line);min-height:400px}
+.fld canvas{position:absolute;inset:0;width:100%;height:100%}
+.chip{position:absolute;padding:6px 12px;border-radius:16px;background:rgba(12,12,16,.86);border:1px solid var(--line);font-size:13px;font-weight:600;white-space:nowrap}
+.chip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--k)}
+.pitch{display:flex;flex-direction:column;gap:22px}
+.pitch h3{font-size:clamp(28px,3vw,38px)}
+.pitch .d{margin:0;color:var(--mute);font-size:17px}
+.fe{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.fe li{padding:7px 14px;border-radius:18px;background:var(--s1);border:1px solid var(--line);font-size:14px}
+.opp{margin-top:auto;border-radius:20px;padding:22px;background:color-mix(in srgb,var(--c) 9%,var(--s1));border:1px solid color-mix(in srgb,var(--c) 30%,var(--line))}
+.opp dl{margin:0;display:grid;gap:14px}
+.opp dt{font-size:13px;font-weight:600;color:var(--c)}
+.opp dd{margin:2px 0 0;font-size:15px}
+.pitch .btn{align-self:flex-start}
+.pitch .btn:hover,.pitch .btn:focus-visible{background:var(--c);border-color:var(--c)}
 
-  .lede {
-    margin: clamp(24px, 4vw, 44px) 0 0;
-    font-size: clamp(1rem, 2.2vw, 1.375rem);
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    color: var(--ink-dim);
-    max-width: 34ch;
-    line-height: 1.5;
-  }
+/* partner */
+.pt h2{font-size:clamp(40px,5.4vw,72px);max-width:12em}
+.pt .lead{color:var(--mute);font-size:17px;max-width:38em;margin:18px 0 0}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(32px,5vw,56px)}
+.of{position:relative;border-radius:24px;padding:28px;background:var(--s1);border:1px solid var(--line);overflow:hidden;transition:border-color .3s,translate .3s}
+.of:hover{border-color:var(--c);translate:0 -4px}
+.of .n{font:900 64px/1 Doto,monospace;color:var(--c)}
+.of h3{font-size:24px;margin:22px 0 10px}
+.of p{margin:0;color:var(--mute)}
 
-  .contact {
-    margin: clamp(20px, 3vw, 32px) 0 0;
-    font-size: clamp(1.125rem, 3vw, 2rem);
-    letter-spacing: -0.02em;
-  }
+/* footer */
+footer{border-top:1px solid var(--line);padding-bottom:28px;overflow:hidden}
+.big{font:900 clamp(56px,17vw,280px)/.8 Doto,monospace;letter-spacing:-.03em;background:linear-gradient(90deg,var(--peach),var(--lilac),var(--sky),var(--butter),var(--peach));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;margin:0;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){.big{animation:sh 12s linear infinite}@keyframes sh{to{background-position:200% 0}}}
+.fg{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:clamp(32px,5vw,64px)}
+.mail{margin:14px 0 0;color:var(--mute)}.mail a{text-decoration:none}.mail a:hover{color:var(--butter)}
+.fg h3{font-size:clamp(26px,3vw,36px);margin-bottom:18px}
+.fg h4{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--mute)}
+.fg ul{list-style:none;margin:0;padding:0}
+.fg li a{display:inline-flex;min-height:38px;align-items:center;text-decoration:none}
+.fg li a:hover{color:var(--butter)}
+.cp{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 
-  a {
-    color: var(--ink);
-    text-decoration: none;
-    border-bottom: 1px solid var(--ink-faint);
-    padding-bottom: 0.08em;
-    transition: border-color 180ms ease, opacity 180ms ease;
-  }
+/* cursor */
+.cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid var(--ink);pointer-events:none;z-index:60;mix-blend-mode:difference;transition:width .2s,height .2s,margin .2s,background .2s;display:none}
+.cur.big2{width:64px;height:64px;margin:-32px 0 0 -32px;background:var(--ink)}
+@media (pointer:fine) and (prefers-reduced-motion:no-preference){.cur{display:block}}
 
-  a:hover,
-  a:focus-visible { border-color: var(--ink); }
-
-  a:focus-visible {
-    outline: 2px solid var(--ink);
-    outline-offset: 6px;
-    border-radius: 2px;
-  }
-
-  footer {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-    font-size: 0.75rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-
-  footer a { border-bottom-color: transparent; color: var(--ink-faint); }
-  footer a:hover { color: var(--ink-dim); border-bottom-color: var(--ink-faint); }
-
-  /* quiet entrance */
-  main > * {
-    opacity: 0;
-    transform: translateY(10px);
-    animation: rise 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-  .wordmark { animation-delay: 60ms; }
-  .lede     { animation-delay: 200ms; }
-  .contact  { animation-delay: 320ms; }
-
-  @keyframes rise {
-    to { opacity: 1; transform: none; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    main > * { animation: none; opacity: 1; transform: none; }
-    a { transition: none; }
-  }
+@media (max-width:900px){
+.state,.pg,.pr.flip .pg{grid-template-columns:minmax(0,1fr)}
+.pr.flip .fld{order:0}
+.offers{grid-template-columns:minmax(0,1fr)}
+.fg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.fg>div:first-child{grid-column:1/-1}
+}
+@media (max-width:760px){nav a.l:not(.go){display:none}}
+@media (max-width:600px){
+.fld{min-height:320px}
+.state h1 span:nth-child(2){padding-left:.5em}
+.screen{height:clamp(260px,44svh,380px)}
+.count{right:12px;top:12px;bottom:auto}
+.now{left:12px;right:12px;bottom:12px}
+.logo{padding-right:8px}
+}
+@media (prefers-reduced-motion:reduce){.intro{display:none}}
 </style>
 </head>
 <body>
+<div class="intro" aria-hidden="true"><i></i></div>
+<div class="cur" aria-hidden="true"></div>
 
-  <main>
-    <h1 class="wordmark">dolapta<span class="tld">.com</span></h1>
+<nav aria-label="Main">
+  <a class="logo" href="#top"><i></i><b style="font-weight:600">dolapta<span>.com</span></b></a>
+  <a class="l" href="#toweltax">TowelTax</a>
+  <a class="l" href="#enfarena">Enfarena</a>
+  <a class="l" href="#fayatlas">FayAtlas</a>
+  <div class="lang" role="group" aria-label="Language / Dil">
+    <button type="button" data-l="tr" aria-pressed="true">TR</button>
+    <button type="button" data-l="en" aria-pressed="false">EN</button>
+  </div>
+  <a class="l go" href="#partner" data-i="navp">Partner</a>
+</nav>
 
-    <p class="lede">This domain is available to buy. Serious offers only.</p>
+<header class="hero" id="top">
+  <div class="screen" id="screen">
+    <canvas id="hc" aria-label="TowelTax, Enfarena, FayAtlas"></canvas>
+    <a class="now" id="now" href="#toweltax" aria-live="polite"><b></b><span></span></a>
+    <div class="count" role="group" aria-label="TowelTax, Enfarena, FayAtlas">
+      <button type="button" data-n="0" aria-pressed="true" style="--c:var(--peach)">1</button>
+      <button type="button" data-n="1" aria-pressed="false" style="--c:var(--lilac)">2</button>
+      <button type="button" data-n="2" aria-pressed="false" style="--c:var(--sky)">3</button>
+    </div>
+  </div>
+  <div class="band" style="padding-top:0;padding-bottom:clamp(48px,6vw,96px)">
+    <div class="wrap state">
+      <h1><span data-i="h1a">Three products.</span><span data-i="h1b">Real questions.</span><span data-i="h1c">Ready to scale.</span></h1>
+      <div>
+        <p data-i="lede">Independent web products built for people in Türkiye: where to lay your towel, how far your salary goes, and what lies beneath your home. Live, in use, and open to partners.</p>
+        <div class="btns"><a class="btn w" href="#toweltax" data-i="cta1">Explore products</a><a class="btn" href="#partner" data-i="cta2">Partner with us</a></div>
+      </div>
+    </div>
+  </div>
+</header>
 
-    <p class="contact">
-      <a href="mailto:burak@black.com?subject=dolapta.com%20purchase%20enquiry">burak@black.com</a>
-    </p>
-  </main>
+<div class="mq" aria-hidden="true"><div><span>TOWELTAX</span><span>·</span><span>ENFARENA</span><span>FAYATLAS</span><span>TOWELTAX</span><span>·</span><span>ENFARENA</span><span>FAYATLAS</span></div><div><span>TOWELTAX</span><span>·</span><span>ENFARENA</span><span>FAYATLAS</span><span>TOWELTAX</span><span>·</span><span>ENFARENA</span><span>FAYATLAS</span></div></div>
 
-  <footer>
-    <span>dolapta.com</span>
-    <span>Enquiries · <a href="mailto:burak@black.com">burak@black.com</a></span>
-  </footer>
+<section class="band mf" aria-label="dolapta.com">
+  <div class="wrap"><p id="mf" data-i="mf">Every product starts with one question people ask out loud. Public data does the heavy lifting. The result is a page anyone can open on a phone and understand in a minute.</p></div>
+</section>
 
+<section class="band pr" id="toweltax" style="--c:var(--peach);--gx:-25%">
+  <div class="wrap">
+    <div class="ph"><h2>TOWELTAX</h2><a href="https://toweltax.com">toweltax.com ↗</a></div>
+    <div class="pg">
+      <div class="fld"><canvas data-f="towel" aria-hidden="true"></canvas>
+        <span class="chip" style="left:16px;top:16px;--k:var(--peach)"><i></i><span data-i="t_c1">Beach club · entry + min. spend</span></span>
+        <span class="chip" style="right:16px;bottom:16px;--k:var(--sky)"><i></i><span data-i="t_c2">Free public beach</span></span>
+      </div>
+      <div class="pitch">
+        <h3 data-i="t_h">What's the tax on laying your towel?</h3>
+        <p class="d" data-i="t_d">A 2026 guide to the Turkish coast that puts beach-club entrance fees and minimum-spend rules on one map, beside the free public beaches. Travellers plan the day before they reach the sunbed.</p>
+        <ul class="fe"><li data-i="t_f1">Clubs vs free beaches</li><li data-i="t_f2">Fees and minimum spend</li><li data-i="t_f3">Map and list views</li><li data-i="t_f4">Airports and ports</li><li>English · Türkçe</li></ul>
+        <div class="opp"><dl>
+          <div><dt data-i="aud">Audience</dt><dd data-i="t_a">Holidaymakers and expats planning beach days on the Turkish coast.</dd></div>
+          <div><dt data-i="opp">Partnership openings</dt><dd data-i="t_o">Featured beach-club listings, hotel and travel placements, seasonal sponsorship.</dd></div>
+        </dl></div>
+        <a class="btn" href="https://toweltax.com" data-i="t_b">Open TowelTax ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band pr flip" id="enfarena" style="--c:var(--lilac);--gx:55%">
+  <div class="wrap">
+    <div class="ph"><h2>ENFARENA</h2><a href="https://enfarena.com">enfarena.com ↗</a></div>
+    <div class="pg">
+      <div class="fld"><canvas data-f="inf" aria-hidden="true"></canvas>
+        <span class="chip" style="right:16px;top:16px;--k:var(--lilac)"><i></i><span data-i="e_c1">Prices</span></span>
+        <span class="chip" style="left:16px;top:16px;--k:var(--butter)"><i></i><span data-i="e_c2">Purchasing power</span></span>
+      </div>
+      <div class="pitch">
+        <h3>Bu ay hayatta kalabilecek misin?</h3>
+        <p class="d" data-i="e_d">Enflasyon Arenası applies official TÜİK inflation rates to every spending category, then shows what is left at month end and how many months a budget will last. Free, no account, data stays on the device.</p>
+        <ul class="fe"><li data-i="e_f1">Budget survival simulator</li><li data-i="e_f2">Gross-to-net, 2026 brackets</li><li data-i="e_f3">Purchasing power loss</li><li data-i="e_f4">26 regions compared</li><li data-i="e_f5">24-month inflation chart</li></ul>
+        <div class="opp"><dl>
+          <div><dt data-i="aud">Audience</dt><dd data-i="e_a">Salaried households in Türkiye tracking the real cost of living.</dd></div>
+          <div><dt data-i="opp">Partnership openings</dt><dd data-i="e_o">Bank and fintech sponsorship, HR and payroll integrations, embeddable calculators for news sites.</dd></div>
+        </dl></div>
+        <a class="btn" href="https://enfarena.com" data-i="e_b">Open Enflasyon Arenası ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band pr" id="fayatlas" style="--c:var(--sky);--gx:-15%">
+  <div class="wrap">
+    <div class="ph"><h2>FAYATLAS</h2><a href="https://fayatlas.com">fayatlas.com ↗</a></div>
+    <div class="pg">
+      <div class="fld"><canvas data-f="fay" aria-hidden="true"></canvas>
+        <span class="chip" style="left:16px;top:16px;--k:var(--peach)"><i></i><span data-i="f_c1">Active fault</span></span>
+        <span class="chip" style="right:16px;bottom:16px;--k:var(--sky)"><i></i><span data-i="f_c2">AFAD earthquakes</span></span>
+      </div>
+      <div class="pitch">
+        <h3>Türkiye'nin açık deprem ve fay atlası.</h3>
+        <p class="d" data-i="f_d">An interactive map of active faults and earthquakes. Find the nearest fault to any location, replay historic quakes on a timeline, follow the 6 February 2023 sequence and find the closest assembly area.</p>
+        <ul class="fe"><li data-i="f_f1">Fault impact layer</li><li data-i="f_f2">Live AFAD feed</li><li data-i="f_f3">Historic timeline</li><li data-i="f_f4">Assembly areas</li><li data-i="f_f5">Preparedness checklist</li></ul>
+        <div class="opp"><dl>
+          <div><dt data-i="aud">Audience</dt><dd data-i="f_a">Residents, families and property buyers who want to understand local seismic risk.</dd></div>
+          <div><dt data-i="opp">Partnership openings</dt><dd data-i="f_o">Insurance and real-estate partnerships, municipal and NGO preparedness programmes, data and API access.</dd></div>
+        </dl></div>
+        <a class="btn" href="https://fayatlas.com" data-i="f_b">Open FayAtlas ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band pt" id="partner" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2 data-i="p_h">Put your brand where the questions are asked.</h2>
+    <p class="lead" data-i="p_l">Each product reaches people at the exact moment they are deciding: where to spend the day, how to stretch the budget, where to live. There are three ways to work together.</p>
+    <div class="offers">
+      <div class="of" style="--c:var(--peach)"><div class="n">A</div><h3 data-i="o1h">Sponsor</h3><p data-i="o1p">A clearly labelled placement inside a product, matched to its audience: a beach club on TowelTax, a bank on Enfarena, an insurer on FayAtlas.</p></div>
+      <div class="of" style="--c:var(--lilac)"><div class="n">B</div><h3 data-i="o2h">Embed or license</h3><p data-i="o2p">White-label calculators, maps and data feeds for publishers, employers and platforms that want the tool under their own name.</p></div>
+      <div class="of" style="--c:var(--sky)"><div class="n">C</div><h3 data-i="o3h">Build or acquire</h3><p data-i="o3p">Take a product further together, from a co-developed feature to a full handover of the product and its domain.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <p class="big" aria-hidden="true">DOLAPTA</p>
+    <div class="fg">
+      <div><h3 data-i="c_h">Interested in one of the products?</h3><div class="btns"><a class="btn w" href="mailto:burak@black.com?subject=dolapta.com" data-i="c_b">Send me a message</a></div><p class="mail"><a href="mailto:burak@black.com">burak@black.com</a></p></div>
+      <div><h4 data-i="c_p">Products</h4><ul><li><a href="https://toweltax.com">TowelTax</a></li><li><a href="https://enfarena.com">Enflasyon Arenası</a></li><li><a href="https://fayatlas.com">FayAtlas</a></li></ul></div>
+      <div><h4 data-i="c_w">Writing</h4><ul><li><a href="https://azcikucundan.com">Azcık Ucundan</a></li></ul></div>
+    </div>
+    <div class="cp"><span>© <span id="yr">2026</span> dolapta.com</span><span data-i="c_m">Built in Aargau, Switzerland</span></div>
+  </div>
+</footer>
+
+<script>
+{
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const C = {peach:'#f0b49c', lilac:'#c4b0ec', sky:'#98c1e4', butter:'#efdc9a', rose:'#e9a3b6', ink:'#efedf3', dim:'#2c2b37', dimb:'#2a3442'};
+  const live = new Set();
+
+  /* ---------- language ---------- */
+  const TR = {
+    navp:'İş birliği',
+    h1a:'Üç ürün.', h1b:'Gerçek sorular.', h1c:'Büyümeye hazır.',
+    lede:"Türkiye'de yaşayanlar için geliştirilmiş bağımsız web ürünleri: havlunu nereye sereceğin, maaşının nereye kadar yeteceği ve evinin altında ne olduğu. Yayında, kullanımda ve iş ortaklarına açık.",
+    cta1:'Ürünleri keşfet', cta2:'Birlikte çalışalım',
+    mf:'Her ürün, insanların yüksek sesle sorduğu tek bir soruyla başlar. Ağır işi kamu verisi yapar. Sonuç, herkesin telefonundan açıp bir dakikada anlayabileceği bir sayfadır.',
+    aud:'Kitle', opp:'İş birliği fırsatları',
+    t_c1:'Beach club · giriş + min. harcama', t_c2:'Ücretsiz halk plajı',
+    t_h:'Havlunu sermenin vergisi ne kadar?',
+    t_d:'Türkiye kıyıları için 2026 rehberi: beach club giriş ücretlerini ve minimum harcama kurallarını, ücretsiz halk plajlarıyla birlikte tek haritada gösterir. Tatilciler şezlonga varmadan günü planlar.',
+    t_f1:'Kulüpler ve ücretsiz plajlar', t_f2:'Ücretler ve minimum harcama', t_f3:'Harita ve liste görünümü', t_f4:'Havalimanları ve limanlar',
+    t_a:'Türkiye kıyılarında plaj günü planlayan tatilciler ve yabancılar.',
+    t_o:'Öne çıkan beach club listelemeleri, otel ve seyahat yerleşimleri, sezonluk sponsorluk.',
+    t_b:"TowelTax'ı aç ↗",
+    e_c1:'Fiyatlar', e_c2:'Alım gücü',
+    e_d:'Enflasyon Arenası, resmi TÜİK enflasyon oranlarını her harcama kalemine uygular; ay sonunda ne kaldığını ve bütçenin kaç ay yeteceğini gösterir. Ücretsiz, hesap gerekmez, veriler cihazda kalır.',
+    e_f1:'Bütçe hayatta kalma simülatörü', e_f2:'Brütten nete, 2026 dilimleri', e_f3:'Alım gücü kaybı', e_f4:'26 bölge karşılaştırması', e_f5:'24 aylık enflasyon grafiği',
+    e_a:"Geçim maliyetini takip eden, Türkiye'deki maaşlı haneler.",
+    e_o:'Banka ve fintech sponsorluğu, İK ve bordro entegrasyonları, haber siteleri için gömülebilir hesaplayıcılar.',
+    e_b:"Enflasyon Arenası'nı aç ↗",
+    f_c1:'Diri fay', f_c2:'AFAD depremleri',
+    f_d:'Diri faylar ve depremler için etkileşimli harita. Herhangi bir konuma en yakın fayı bul, tarihi depremleri zaman çizelgesinde izle, 6 Şubat 2023 depremlerini takip et ve en yakın toplanma alanını gör.',
+    f_f1:'Fay etki katmanı', f_f2:'Canlı AFAD verisi', f_f3:'Tarihi zaman çizelgesi', f_f4:'Toplanma alanları', f_f5:'Hazırlık kontrol listesi',
+    f_a:'Bulunduğu yerin deprem riskini anlamak isteyen sakinler, aileler ve ev alıcıları.',
+    f_o:'Sigorta ve gayrimenkul ortaklıkları, belediye ve STK hazırlık programları, veri ve API erişimi.',
+    f_b:"FayAtlas'ı aç ↗",
+    p_h:'Markanı soruların sorulduğu yere taşı.',
+    p_l:'Her ürün, insanlara tam karar verdikleri anda ulaşır: günü nerede geçirecekleri, bütçeyi nasıl uzatacakları, nerede yaşayacakları. Birlikte çalışmanın üç yolu var.',
+    o1h:'Sponsorluk', o1p:"Ürünün içinde, kitlesine uygun ve açıkça etiketlenmiş bir yerleşim: TowelTax'ta bir beach club, Enfarena'da bir banka, FayAtlas'ta bir sigorta şirketi.",
+    o2h:'Göm veya lisansla', o2p:'Aracı kendi adıyla sunmak isteyen yayıncılar, işverenler ve platformlar için beyaz etiketli hesaplayıcılar, haritalar ve veri akışları.',
+    o3h:'Birlikte büyüt veya devral', o3p:'Bir ürünü birlikte ileri taşıyalım: ortak geliştirilen bir özellikten ürünün ve alan adının tamamen devrine kadar.',
+    c_h:'Ürünlerden biri ilgini mi çekti?', c_b:'Bana mesaj gönder', c_p:'Ürünler', c_w:'Yazılar', c_m:"Aargau, İsviçre'de geliştirildi"
+  };
+  const TITLE = {en:'dolapta.com — Products', tr:'dolapta.com — Ürünler'};
+  const tEls = [...document.querySelectorAll('[data-i]')];
+  tEls.forEach(e => { e.dataset.en = e.textContent; });
+  let lang = 'tr';
+  try { lang = localStorage.getItem('dolapta-lang') || ((navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en'); } catch (e) {}
+  if (lang !== 'tr' && lang !== 'en') lang = 'tr';
+
+  /* ---------- hero particle display ---------- */
+  const words = [
+    {w:'TOWELTAX', c:C.peach, v:'--peach', h:'#toweltax', t:{en:'TowelTax · Turkish beach prices, mapped', tr:'TowelTax · Türkiye plaj fiyatları haritada'}},
+    {w:'ENFARENA', c:C.lilac, v:'--lilac', h:'#enfarena', t:{en:'Enflasyon Arenası · inflation vs your budget', tr:'Enflasyon Arenası · enflasyon ve bütçen'}},
+    {w:'FAYATLAS', c:C.sky,   v:'--sky',   h:'#fayatlas', t:{en:'FayAtlas · Türkiye fault and earthquake atlas', tr:'FayAtlas · Türkiye fay ve deprem atlası'}}
+  ];
+  const hc = document.getElementById('hc');
+  const hx = hc.getContext('2d');
+  const now = document.getElementById('now');
+  const btns = [...document.querySelectorAll('.count button')];
+  let HW = 0, HH = 0, step = 6, sets = [], P = [], cur = 0, timer = 0;
+  const mouse = {x:-999, y:-999};
+
+  const caption = () => {
+    const w = words[cur];
+    now.style.setProperty('--c', `var(${w.v})`);
+    now.querySelector('span').textContent = w.t[lang];
+    now.href = w.h;
+    btns.forEach((b, k) => b.setAttribute('aria-pressed', String(k === cur)));
+  };
+
+  const target = (i, snap) => {
+    cur = i;
+    const pts = sets[i] || [];
+    const order = P.map((_, k) => k).sort(() => Math.random() - .5);
+    order.forEach((k, j) => {
+      const p = P[k];
+      if (j < pts.length) { p.tx = pts[j][0]; p.ty = pts[j][1]; p.on = true; }
+      else { p.tx = Math.random() * HW; p.ty = Math.random() * HH; p.on = false; }
+      if (snap && RM) { p.x = p.tx; p.y = p.ty; }
+    });
+    caption();
+  };
+
+  const sample = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    HW = hc.clientWidth; HH = hc.clientHeight;
+    if (!HW || !HH) return;
+    hc.width = HW * dpr; hc.height = HH * dpr;
+    hx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    step = Math.max(4, Math.round(HW / 150));
+    const o = document.createElement('canvas'); o.width = HW; o.height = HH;
+    const ox = o.getContext('2d', {willReadFrequently:true});
+    sets = words.map(({w}) => {
+      ox.clearRect(0, 0, HW, HH);
+      const fs = Math.min(HH * 0.42, HW * 0.9 / (w.length * 0.74));
+      ox.font = `800 ${fs}px "Inter Tight", sans-serif`;
+      ox.textAlign = 'center'; ox.textBaseline = 'middle'; ox.fillStyle = '#fff';
+      ox.fillText(w, HW / 2, HH * 0.46);
+      const d = ox.getImageData(0, 0, HW, HH).data, pts = [];
+      for (let y = 0; y < HH; y += step) for (let x = 0; x < HW; x += step) if (d[(y * HW + x) * 4 + 3] > 140) pts.push([x, y]);
+      return pts;
+    });
+    const n = Math.max(...sets.map(s => s.length)) + 120;
+    while (P.length < n) P.push({x:Math.random() * HW, y:Math.random() * HH, tx:0, ty:0, on:false, ph:Math.random() * 6.28});
+    P.length = n;
+    target(cur, true);
+  };
+
+  const heroDraw = (t) => {
+    hx.clearRect(0, 0, HW, HH);
+    const col = words[cur].c, r = step * 0.38;
+    for (const p of P) {
+      p.x += (p.tx - p.x) * 0.075;
+      p.y += (p.ty - p.y) * 0.075;
+      const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+      if (d2 < 6400) { const f = (6400 - d2) / 6400 * 6; p.x += dx / Math.sqrt(d2 + 1) * f; p.y += dy / Math.sqrt(d2 + 1) * f; }
+      if (p.on) {
+        hx.globalAlpha = 0.75 + 0.25 * Math.sin(t * 2 + p.ph);
+        hx.fillStyle = col;
+        hx.beginPath(); hx.arc(p.x, p.y, r, 0, 6.283); hx.fill();
+      } else {
+        hx.globalAlpha = 0.18;
+        hx.fillStyle = C.ink;
+        hx.beginPath(); hx.arc(p.x, p.y, r * 0.45, 0, 6.283); hx.fill();
+      }
+    }
+    hx.globalAlpha = 1;
+  };
+  const hero = {el:hc, draw:heroDraw};
+
+  const cycle = () => { clearInterval(timer); if (!RM) timer = setInterval(() => target((cur + 1) % 3), 3600); };
+  btns.forEach(b => b.addEventListener('click', () => { target(+b.dataset.n); cycle(); if (RM) heroDraw(0); }));
+  hc.addEventListener('pointermove', e => { const r = hc.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+  hc.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
+
+  /* ---------- product dot fields ---------- */
+  const near = (a, b) => Math.abs(a - b);
+  const F = {
+    towel(u, v, t, a, j) {
+      const sx = (u - 0.8) * a, sy = v - 0.2;
+      if (sx * sx + sy * sy < 0.011) return [1, C.butter];
+      const sh = 0.5 + 0.04 * Math.sin(u * 7 + t * 0.9);
+      if (near(v, sh) < 0.022) return [0.85, C.ink];
+      if (v < sh) { const w = 0.5 + 0.5 * Math.sin(u * 9 - t * 1.6 + v * 14); return [0.22 + 0.5 * w, C.sky]; }
+      const pins = [[0.42, 0.62, C.peach], [0.8, 0.7, C.sky]];
+      for (let k = 0; k < 2; k++) {
+        const [px, py, pc] = pins[k], d = Math.hypot((u - px) * a, v - py);
+        if (d < 0.024) return [1, C.ink];
+        const ring = ((t * 0.22 + k * 0.5) % 1) * 0.14;
+        if (near(d, ring) < 0.011) return [0.9, pc];
+      }
+      if (u > 0.12 && u < 0.3 && v > 0.66 && v < 0.78) return [0.9, j % 2 ? C.rose : C.ink];
+      if (u > 0.52 && u < 0.68 && v > 0.76 && v < 0.88) return [0.9, j % 2 ? C.lilac : C.ink];
+      return [0.34 + 0.08 * Math.sin(u * 40 + v * 30), C.peach];
+    },
+    inf(u, v, t) {
+      const pv = 0.2 + 0.55 * Math.pow(u, 1.3) + 0.015 * Math.sin(t * 2 + u * 8);
+      if (near(v, pv) < 0.026) return [1, C.butter];
+      const cols = 16, c = Math.floor(u * cols), fu = u * cols - c;
+      if (fu < 0.8) {
+        const h = 0.12 + (c / cols) * 0.66 + 0.03 * Math.sin(t * 1.3 + c * 0.7);
+        if (1 - v < h) return [0.45 + 0.5 * (1 - v) / h, C.lilac];
+      }
+      return [0.14, C.dim];
+    },
+    fay(u, v, t, a) {
+      const fv = x => 0.4 + 0.2 * x + 0.06 * Math.sin(x * 6.5);
+      if (near(v, fv(u)) < 0.018) return [0.95, C.peach];
+      if (u > 0.6 && u < 0.86 && near(v, fv(0.6) + (u - 0.6) * 1.5) < 0.016) return [0.85, C.peach];
+      const d = Math.hypot((u - 0.6) * a, v - fv(0.6));
+      if (d < 0.025) return [1, C.ink];
+      const w = Math.sin(d * 38 - t * 3.2) * Math.exp(-d * 2.4);
+      if (w > 0.3) return [0.3 + 0.65 * w, C.sky];
+      return [0.16 + 0.1 * Math.max(w, 0), C.dimb];
+    }
+  };
+
+  const fields = [...document.querySelectorAll('canvas[data-f]')].map(el => {
+    const g = el.getContext('2d'), fn = F[el.dataset.f];
+    let W = 0, H = 0, gap = 12;
+    const size = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      W = el.clientWidth; H = el.clientHeight;
+      el.width = W * dpr; el.height = H * dpr;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      gap = W < 520 ? 10 : 12;
+    };
+    const draw = (t) => {
+      if (!W || !H) return;
+      g.clearRect(0, 0, W, H);
+      const a = W / H;
+      for (let j = 0, y = gap / 2; y < H; y += gap, j++) {
+        for (let x = gap / 2; x < W; x += gap) {
+          const [r, c] = fn(x / W, y / H, t, a, j);
+          g.fillStyle = c;
+          g.beginPath(); g.arc(x, y, Math.max(0.6, r * gap * 0.46), 0, 6.283); g.fill();
+        }
+      }
+    };
+    return {el, draw, size};
+  });
+
+  /* ---------- loop, visibility, resize ---------- */
+  const all = [hero, ...fields];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const o = all.find(x => x.el === e.target);
+    if (e.isIntersecting) live.add(o); else live.delete(o);
+    if (RM && e.isIntersecting) o.draw(2);
+  }), {rootMargin:'100px'});
+  all.forEach(o => io.observe(o.el));
+
+  const ro = new ResizeObserver(() => { fields.forEach(f => { f.size(); f.draw(2); }); sample(); });
+  ro.observe(document.body);
+
+  const loop = (ms) => { const t = ms / 1000; live.forEach(o => o.draw(t)); requestAnimationFrame(loop); };
+  if (!RM) requestAnimationFrame(loop);
+
+  /* ---------- manifesto reveal ---------- */
+  const mf = document.getElementById('mf');
+  let ws = [];
+  const reveal = () => {
+    const r = mf.getBoundingClientRect(), vh = innerHeight;
+    const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+    const n = RM ? ws.length : Math.round(p * ws.length);
+    ws.forEach((w, i) => w.classList.toggle('on', i < n));
+  };
+  const splitMf = () => {
+    const words2 = mf.textContent.trim().split(/\s+/);
+    mf.textContent = '';
+    words2.forEach((w, i) => {
+      const s = document.createElement('span');
+      s.className = 'w'; s.textContent = w;
+      mf.appendChild(s);
+      if (i < words2.length - 1) mf.appendChild(document.createTextNode(' '));
+    });
+    ws = [...mf.querySelectorAll('.w')];
+    reveal();
+  };
+  addEventListener('scroll', reveal, {passive:true});
+
+  /* ---------- apply language ---------- */
+  const langBtns = [...document.querySelectorAll('.lang button')];
+  const setLang = (l) => {
+    lang = l;
+    tEls.forEach(e => { e.textContent = l === 'tr' ? (TR[e.dataset.i] ?? e.dataset.en) : e.dataset.en; });
+    document.documentElement.lang = l;
+    document.title = TITLE[l];
+    langBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+    splitMf();
+    caption();
+    try { localStorage.setItem('dolapta-lang', l); } catch (e) {}
+  };
+  langBtns.forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
+  setLang(lang);
+
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { sample(); fields.forEach(f => { f.size(); f.draw(2); }); if (RM) heroDraw(0); cycle(); });
+
+  /* ---------- cursor ---------- */
+  const cu = document.querySelector('.cur');
+  addEventListener('pointermove', e => {
+    cu.style.transform = `translate(${e.clientX}px,${e.clientY}px)`;
+    cu.classList.toggle('big2', !!e.target.closest('a,button'));
+  }, {passive:true});
+
+  document.getElementById('yr').textContent = String(new Date().getFullYear());
+}
+</script>
 </body>
 </html>
