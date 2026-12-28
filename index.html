@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>dolapta.com — Products</title>
-<meta name="description" content="TowelTax, Enflasyon Arenası and FayAtlas: three independent web products about life in Türkiye — beach prices, inflation and earthquake risk. Try them, then partner with us.">
+<title>dolapta.com — Independent data products for Türkiye: TowelTax, Enfarena, FayAtlas</title>
+<meta name="description" content="Independent data products for Türkiye built on public data: TowelTax (beach fees vs free beaches), Enfarena (inflation and salary) and FayAtlas (faults and earthquakes). Try them, then partner with us.">
 <link rel="canonical" href="https://dolapta.com/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -14,9 +14,20 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="dolapta.com">
 <meta property="og:url" content="https://dolapta.com/">
-<meta property="og:title" content="dolapta.com — Three products. Real questions.">
-<meta property="og:description" content="TowelTax, Enflasyon Arenası and FayAtlas: three independent web products about life in Türkiye.">
+<meta property="og:title" content="dolapta.com — Independent data products for Türkiye">
+<meta property="og:description" content="TowelTax, Enfarena and FayAtlas: three independent tools built on public data about life in Türkiye.">
 <meta property="og:image" content="https://dolapta.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://dolapta.com/#org","name":"dolapta.com","url":"https://dolapta.com/","logo":"https://dolapta.com/icon-512.png","founder":{"@type":"Person","name":"Burak"},"location":{"@type":"Place","name":"Aargau, Switzerland"}},
+{"@type":"WebSite","@id":"https://dolapta.com/#website","url":"https://dolapta.com/","name":"dolapta.com","publisher":{"@id":"https://dolapta.com/#org"},"inLanguage":["en","tr"]},
+{"@type":"SoftwareApplication","name":"TowelTax","url":"https://toweltax.com","applicationCategory":"TravelApplication","operatingSystem":"Web","inLanguage":["en","tr"],"isAccessibleForFree":true,"publisher":{"@id":"https://dolapta.com/#org"},"description":"Map of Turkish beach-club entrance fees and minimum spend beside free public beaches."},
+{"@type":"SoftwareApplication","name":"Enfarena","alternateName":"Enflasyon Arenası","url":"https://enfarena.com","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"tr","isAccessibleForFree":true,"publisher":{"@id":"https://dolapta.com/#org"},"description":"Budget and salary simulator using official TÜİK inflation data, with 81 provinces and 33 European cities compared."},
+{"@type":"SoftwareApplication","name":"FayAtlas","url":"https://fayatlas.com","applicationCategory":"ReferenceApplication","operatingSystem":"Web","inLanguage":"tr","isAccessibleForFree":true,"publisher":{"@id":"https://dolapta.com/#org"},"description":"Interactive map of Türkiye's active faults, earthquakes and assembly areas, using MTA, AFAD, Kandilli and USGS data."}
+]}
+</script>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -119,6 +130,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .pitch{display:flex;flex-direction:column;gap:20px;padding:4px 0}
 .pitch h3{font-size:clamp(24px,2.4vw,30px)}
 .pitch .d{margin:0;color:var(--mute)}
+.st{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.st li{padding:12px;border-radius:14px;background:var(--p1);border:1px solid var(--line);display:grid;gap:2px}
+.st b{font:700 26px/1 Doto,monospace;color:var(--c);white-space:nowrap}
+.st span{font-size:13px;color:var(--mute);line-height:1.35}
 .fe{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .fe li{display:flex;gap:10px;align-items:baseline;font-size:15px}
 .fe li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c);flex:none;translate:0 -2px}
@@ -130,11 +145,37 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .pt h2{font-size:clamp(32px,4vw,48px)}
 .pt .sub{margin-top:14px;max-width:36em}
 .offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
-.of{border-radius:20px;padding:24px;background:var(--p1);border:1px solid var(--line);transition:border-color .3s,translate .3s}
-.of:hover{border-color:var(--c);translate:0 -3px}
-.of .n{font:700 44px/1 Doto,monospace;color:var(--c)}
-.of h3{font-size:21px;margin:18px 0 8px}
-.of p{margin:0;color:var(--mute);font-size:15px}
+.of{display:flex;flex-direction:column;gap:0;text-align:left;border-radius:20px;padding:22px;background:var(--p1);border:1px solid var(--line);cursor:pointer;transition:border-color .25s,background .25s}
+.of:hover{border-color:color-mix(in srgb,var(--c) 50%,var(--line))}
+.of[aria-selected=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 7%,var(--p1))}
+.of .n{font:700 40px/1 Doto,monospace;color:var(--c)}
+.of .oh{display:block;font-size:21px;font-weight:500;letter-spacing:-.02em;margin:16px 0 8px}
+.of .od{display:block;color:var(--mute);font-size:15px}
+.of small{display:block;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--ink)}
+.pv{margin-top:14px;border-radius:20px;border:1px solid var(--line);background:var(--p1);overflow:hidden}
+.pvh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line)}
+.pvh b{font-weight:500;font-size:15px}
+.pvb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding:20px 18px}
+.pvb[hidden]{display:none}
+.pvb>p{margin:0;color:var(--mute)}
+.mock{border-radius:14px;border:1px solid var(--line);background:var(--bg);overflow:hidden;font-size:14px}
+.mbar{display:flex;align-items:center;gap:5px;padding:8px 10px;background:var(--p2);font-size:12px;color:var(--soft)}
+.mbar i{width:7px;height:7px;border-radius:50%;background:#3a3946}.mbar span{margin-left:6px}
+.mrow{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.mrow b{font-weight:600;color:var(--lilac);white-space:nowrap}
+.spon{margin:12px;padding:10px 12px;border-radius:10px;border:1px dashed var(--butter);display:grid;gap:2px}
+.spon small{color:var(--butter);font-size:12px}.spon b{font-weight:500}
+.spon .sm{font-size:13px;color:var(--mute)}
+.mrow b.fr{color:var(--sky)}
+.pvb[data-p="0"] .mrow b{color:var(--peach)}.pvb[data-p="0"] .mrow b.fr{color:var(--sky)}
+.code{margin:0;padding:14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--lilac);overflow-x:auto}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);counter-increment:s}
+.steps li::before{content:counter(s);grid-row:span 2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--sky);color:var(--bg);font-weight:600;font-size:14px}
+.steps b{font-weight:500}.steps span{font-size:13px;color:var(--mute)}
+.pledge{margin:14px 0 0;font-size:14px;color:var(--mute);display:flex;gap:10px;align-items:baseline}
+.pledge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--butter);flex:none;translate:0 -1px}
+.who2{margin:10px 0 0;color:var(--mute);font-size:15px;max-width:38em}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:40px;padding:28px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(100deg,color-mix(in srgb,var(--peach) 10%,var(--p1)),color-mix(in srgb,var(--lilac) 10%,var(--p1)) 50%,color-mix(in srgb,var(--sky) 10%,var(--p1)))}
 .cta h3{font-size:clamp(24px,2.6vw,32px)}
 /* footer */
@@ -152,10 +193,11 @@ footer{border-top:1px solid var(--line);padding-bottom:28px}
 @media (pointer:fine) and (prefers-reduced-motion:no-preference){.cur{display:block}}
 
 @media (max-width:900px){
-.hg,.pg,.offers{grid-template-columns:minmax(0,1fr)}
+.hg,.pg,.offers,.pvb{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:760px){nav a.l:not(.go){display:none}}
 @media (max-width:600px){
+.st{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}.st b{font-size:20px}
 .row{grid-template-columns:minmax(0,1fr)}
 .screen{height:280px}
 .q small{display:none}
@@ -209,12 +251,13 @@ footer{border-top:1px solid var(--line);padding-bottom:28px}
             <button type="button" data-v="paid" aria-pressed="false" data-i="t_paid">Beach clubs</button>
             <button type="button" data-v="free" aria-pressed="false" data-i="t_free">Free public beaches</button>
           </div>
-          <p class="note" data-i="t_n">Hover a pin. On TowelTax every club shows its entrance fee and minimum spend, right next to the free beaches.</p>
+          <p class="note" data-i="t_n">Tap or hover a pin. On TowelTax every club shows its entrance fee and minimum spend, right next to the free beaches.</p>
         </div>
       </div>
       <div class="pitch">
         <h3 data-i="t_h">Plan the beach day before you reach the sunbed.</h3>
         <p class="d" data-i="t_d">A 2026 guide to the Turkish coast that puts beach-club entrance fees and minimum-spend rules on one map, beside the free public beaches.</p>
+        <ul class="st"><li><b>171</b><span data-i="t_s1">beaches: 71 paid, 100 free</span></li><li><b>30</b><span data-i="t_s2">coastal towns</span></li><li><b>2</b><span data-i="t_s3">languages, EN and TR</span></li></ul>
         <ul class="fe"><li data-i="t_f1">Paid clubs and free beaches on one map</li><li data-i="t_f2">Entrance fees and minimum spend</li><li data-i="t_f3">Map and list views, airports and ports</li><li>English · Türkçe</li></ul>
         <div class="who"><div><b data-i="aud">Audience</b><span data-i="t_a">Holidaymakers and expats planning beach days on the Turkish coast.</span></div><div><b data-i="opp">Partnership openings</b><span data-i="t_o">Featured beach-club listings, hotel and travel placements, seasonal sponsorship.</span></div></div>
         <div class="btns"><a class="btn w" target="_blank" rel="noopener" href="https://toweltax.com" data-i="t_b">Open TowelTax ↗</a><button class="btn" type="button" data-pp="0" data-i="spons">Sponsor this</button></div>
@@ -237,15 +280,16 @@ footer{border-top:1px solid var(--line);padding-bottom:28px}
             <label class="f"><span><span data-i="e_l2">Annual inflation</span> · <b id="rv">30%</b></span><input type="range" id="rate" min="0" max="100" step="1" value="30"></label>
           </div>
           <div class="out"><strong id="eo">₺38,462</strong><span id="es"></span></div>
-          <p class="note" data-i="e_n">Example rate you can change. Enflasyon Arenası uses official TÜİK rates for each spending category.</p>
+          <p class="note" data-i="e_n">Example rate you can change. Enfarena uses official TÜİK rates for each spending category.</p>
         </div>
       </div>
       <div class="pitch">
         <h3 data-i="e_h">See how far a budget really goes.</h3>
-        <p class="d" data-i="e_d">Enflasyon Arenası applies official TÜİK inflation rates to every spending category, then shows what is left at month end and how many months a budget will last. Free, no account, data stays on the device.</p>
+        <p class="d" data-i="e_d">Enfarena (Enflasyon Arenası) applies official TÜİK inflation rates to every spending category, then shows what is left at month end and how many months a budget will last. Free, no account, data stays on the device.</p>
+        <ul class="st"><li><b>81</b><span data-i="e_s1">provinces compared</span></li><li><b>33</b><span data-i="e_s2">European cities</span></li><li><b>24</b><span data-i="e_s3">months of TÜİK data</span></li></ul>
         <ul class="fe"><li data-i="e_f1">Budget survival simulator</li><li data-i="e_f2">Gross-to-net salary with 2026 brackets</li><li data-i="e_f3">Price levels across 26 regions</li><li data-i="e_f4">24-month inflation chart</li></ul>
         <div class="who"><div><b data-i="aud">Audience</b><span data-i="e_a">Salaried households in Türkiye tracking the real cost of living.</span></div><div><b data-i="opp">Partnership openings</b><span data-i="e_o">Bank and fintech sponsorship, HR and payroll integrations, embeddable calculators for news sites.</span></div></div>
-        <div class="btns"><a class="btn w" target="_blank" rel="noopener" href="https://enfarena.com" data-i="e_b">Open Enflasyon Arenası ↗</a><button class="btn" type="button" data-pp="1" data-i="spons">Sponsor this</button></div>
+        <div class="btns"><a class="btn w" target="_blank" rel="noopener" href="https://enfarena.com" data-i="e_b">Open Enfarena ↗</a><button class="btn" type="button" data-pp="1" data-i="spons">Sponsor this</button></div>
       </div>
     </div>
   </div>
@@ -268,6 +312,7 @@ footer{border-top:1px solid var(--line);padding-bottom:28px}
       <div class="pitch">
         <h3 data-i="f_h">Understand the ground under your home.</h3>
         <p class="d" data-i="f_d">An interactive map of active faults and earthquakes. Find the nearest fault to any location, replay historic quakes, follow the 6 February 2023 sequence and find the closest assembly area.</p>
+        <ul class="st"><li><b>~98k</b><span data-i="f_s1">quakes since Feb 2023 (AFAD)</span></li><li><b>4</b><span data-i="f_s2">sources: MTA, AFAD, Kandilli, USGS</span></li><li><b>7</b><span data-i="f_s3">day live quake view</span></li></ul>
         <ul class="fe"><li data-i="f_f1">Active faults with an impact layer</li><li data-i="f_f2">Recent AFAD earthquakes, filterable</li><li data-i="f_f3">Assembly areas and coordinate search</li><li data-i="f_f4">Step-by-step preparedness checklist</li></ul>
         <div class="who"><div><b data-i="aud">Audience</b><span data-i="f_a">Residents, families and property buyers who want to understand local seismic risk.</span></div><div><b data-i="opp">Partnership openings</b><span data-i="f_o">Insurance and real-estate partnerships, municipal and NGO preparedness programmes, data and API access.</span></div></div>
         <div class="btns"><a class="btn w" target="_blank" rel="noopener" href="https://fayatlas.com" data-i="f_b">Open FayAtlas ↗</a><button class="btn" type="button" data-pp="2" data-i="spons">Sponsor this</button></div>
@@ -281,13 +326,36 @@ footer{border-top:1px solid var(--line);padding-bottom:28px}
   <div class="wrap">
     <h2 data-i="p_h">Put your brand where the questions are asked.</h2>
     <p class="sub" data-i="p_l">Each product reaches people at the exact moment they are deciding: where to spend the day, how to stretch the budget, where to live. There are three ways to work together.</p>
-    <div class="offers">
-      <div class="of" style="--c:var(--peach)"><div class="n">A</div><h3 data-i="k1">Sponsor</h3><p data-i="o1p">A clearly labelled placement inside a product, matched to its audience: a beach club on TowelTax, a bank on Enfarena, an insurer on FayAtlas.</p></div>
-      <div class="of" style="--c:var(--lilac)"><div class="n">B</div><h3 data-i="k2">Embed or license</h3><p data-i="o2p">White-label calculators, maps and data feeds for publishers, employers and platforms that want the tool under their own name.</p></div>
-      <div class="of" style="--c:var(--sky)"><div class="n">C</div><h3 data-i="k3">Build or acquire</h3><p data-i="o3p">Take a product further together, from a co-developed feature to a full handover of the product and its domain.</p></div>
+    <div class="offers" role="tablist" aria-label="Partnership types">
+      <button class="of" type="button" role="tab" aria-selected="true" data-o="0" style="--c:var(--peach)"><span class="n">A</span><span class="oh" data-i="k1">Sponsor</span><span class="od" data-i="o1p">A clearly labelled placement inside a product, matched to its audience: a beach club on TowelTax, a bank on Enfarena, an insurer on FayAtlas.</span><small data-i="o1g">Includes: labelled card or listing, seasonal or monthly slots</small></button>
+      <button class="of" type="button" role="tab" aria-selected="false" data-o="1" style="--c:var(--lilac)"><span class="n">B</span><span class="oh" data-i="k2">Embed or license</span><span class="od" data-i="o2p">White-label calculators, maps and data feeds for publishers, employers and platforms that want the tool under their own name.</span><small data-i="o2g">Includes: embeddable widget, white-label licence, custom data feed</small></button>
+      <button class="of" type="button" role="tab" aria-selected="false" data-o="2" style="--c:var(--sky)"><span class="n">C</span><span class="oh" data-i="k3">Build or acquire</span><span class="od" data-i="o3p">Take a product further together, from a co-developed feature to a full handover of the product and its domain.</span><small data-i="o3g">Includes: co-developed feature, pilot, or full handover with domain</small></button>
     </div>
+    <div class="pv" role="tabpanel" aria-live="polite">
+      <div class="pvh"><b data-i="pvh">What it could look like</b><span class="tag" data-i="pvt">Example · fictional brand</span></div>
+      <div class="pvb" data-p="0" style="--c:var(--peach)">
+        <div class="mock"><div class="mbar"><i></i><i></i><i></i><span>toweltax.com</span></div>
+          <div class="spon"><small data-i="m3">Featured · sponsored</small><b data-i="m4">Sample Beach Club · Çeşme</b><span class="sm" data-i="m5">Sunbed booking, day pass and menu in one tap</span></div>
+          <div class="mrow"><span data-i="m1">Public beach · Çeşme</span><b class="fr" data-i="m1v">Free</b></div>
+          <div class="mrow"><span data-i="m2">Beach club · Çeşme</span><b data-i="m2v">Entry + min. spend</b></div>
+          <div class="mrow"><span data-i="m6">Beach club · Alaçatı</span><b data-i="m6v">Entry + min. spend</b></div>
+        </div>
+        <p data-i="pv1">A beach club appears at the top of its town on TowelTax, clearly marked as featured. Free beaches and fee details stay exactly where they are, so visitors trust the listing and the club gets seen first.</p>
+      </div>
+      <div class="pvb" data-p="1" hidden>
+        <pre class="code"><code>&lt;iframe src="https://enfarena.com/…"
+  title="Enfarena salary calculator"
+  width="100%" height="520"&gt;&lt;/iframe&gt;</code></pre>
+        <p data-i="pv2">Your site embeds the tool in your own colours and name. The snippet above shows the shape of it; the actual embed is set up per partner.</p>
+      </div>
+      <div class="pvb" data-p="2" hidden>
+        <ol class="steps"><li><b data-i="st1">Scope</b><span data-i="st1s">Pick the product and the goal</span></li><li><b data-i="st2">Pilot</b><span data-i="st2s">Build one feature together</span></li><li><b data-i="st3">Scale or hand over</b><span data-i="st3s">Grow it jointly, or take over product and domain</span></li></ol>
+        <p data-i="pv3">From a single co-developed feature to a complete transfer of the product, its code and its domain.</p>
+      </div>
+    </div>
+    <p class="pledge" data-i="pledge">Editorial independence: sponsorships are always labelled and never change beach listings, inflation math or fault data.</p>
     <div class="cta">
-      <h3 data-i="c_h">Interested in one of the products?</h3>
+      <div><h3 data-i="c_h">Interested in one of the products?</h3><p class="who2" data-i="who">dolapta.com is built by Burak, a finance professional from Türkiye based in Aargau, Switzerland. Every product starts from public data and one question people actually ask.</p></div>
       <a class="btn w" href="mailto:burak@black.com?subject=dolapta.com" data-i="c_b">Send me a message</a>
     </div>
   </div>
@@ -297,7 +365,7 @@ footer{border-top:1px solid var(--line);padding-bottom:28px}
   <div class="wrap">
     <div class="fw">
       <p class="big" aria-hidden="true">DOLAPTA</p>
-      <div class="fl"><a target="_blank" rel="noopener" href="https://toweltax.com">TowelTax</a><a target="_blank" rel="noopener" href="https://enfarena.com">Enflasyon Arenası</a><a target="_blank" rel="noopener" href="https://fayatlas.com">FayAtlas</a><a href="#partner" data-i="navp">Partner</a></div>
+      <div class="fl"><a target="_blank" rel="noopener" href="https://toweltax.com">TowelTax</a><a target="_blank" rel="noopener" href="https://enfarena.com">Enfarena</a><a target="_blank" rel="noopener" href="https://fayatlas.com">FayAtlas</a><a href="#partner" data-i="navp">Partner</a></div>
     </div>
     <div class="cp"><span>© <span id="yr">2026</span> dolapta.com</span><span data-i="c_m">Built in Aargau, Switzerland</span></div>
   </div>
@@ -315,19 +383,22 @@ footer{border-top:1px solid var(--line);padding-bottom:28px}
     q1:'Plaj günü bana kaça patlar?', q2:'Maaşım bu ay yeter mi?', q3:'Evimin altında fay var mı?', try:'Dene ↓',
     t_q:'Havlunu sermenin vergisi ne kadar?', t_dh:'Kıyıyı filtrele', illus:'Temsili görsel · gerçek veriler sitede',
     t_all:'Tüm plajlar', t_paid:'Beach club\'lar', t_free:'Ücretsiz halk plajları',
-    t_n:'Bir pinin üzerine gel. TowelTax\'ta her kulübün giriş ücreti ve minimum harcaması, ücretsiz plajların hemen yanında görünür.',
+    t_n:'Bir pine dokun ya da üzerine gel. TowelTax\'ta her kulübün giriş ücreti ve minimum harcaması, ücretsiz plajların hemen yanında görünür.',
     t_h:'Şezlonga varmadan plaj gününü planla.', t_d:'Türkiye kıyıları için 2026 rehberi: beach club giriş ücretlerini ve minimum harcama kurallarını, ücretsiz halk plajlarıyla birlikte tek haritada gösterir.',
     t_f1:'Ücretli kulüpler ve ücretsiz plajlar tek haritada', t_f2:'Giriş ücretleri ve minimum harcama', t_f3:'Harita ve liste görünümü, havalimanları ve limanlar',
+    t_s1:'plaj: 71 ücretli, 100 ücretsiz', t_s2:'kıyı kasabası', t_s3:'dil, EN ve TR',
+    e_s1:'il karşılaştırması', e_s2:'Avrupa şehri', e_s3:'aylık TÜİK verisi',
+    f_s1:'deprem, Şubat 2023\'ten beri (AFAD)', f_s2:'kaynak: MTA, AFAD, Kandilli, USGS', f_s3:'günlük canlı deprem görünümü',
     aud:'Kitle', opp:'İş birliği fırsatları',
     t_a:'Türkiye kıyılarında plaj günü planlayan tatilciler ve yabancılar.', t_o:'Öne çıkan beach club listelemeleri, otel ve seyahat yerleşimleri, sezonluk sponsorluk.',
     t_b:'TowelTax\'ı aç ↗', spons:'Sponsor ol',
     e_q:'Bu ay hayatta kalabilecek misin?', f_q:'Türkiye\'nin açık deprem ve fay atlası.',
     e_dh:'Maaşın bir yıl sonra ne eder?', e_tag:'Her nokta = maaşının %1\'i', e_l1:'Aylık net maaş (₺)', e_l2:'Yıllık enflasyon',
-    e_n:'Değiştirebileceğin örnek bir oran. Enflasyon Arenası her harcama kalemi için resmi TÜİK oranlarını kullanır.',
-    e_h:'Bütçenin gerçekte nereye kadar yettiğini gör.', e_d:'Enflasyon Arenası, resmi TÜİK enflasyon oranlarını her harcama kalemine uygular; ay sonunda ne kaldığını ve bütçenin kaç ay yeteceğini gösterir. Ücretsiz, hesap gerekmez, veriler cihazda kalır.',
+    e_n:'Değiştirebileceğin örnek bir oran. Enfarena her harcama kalemi için resmi TÜİK oranlarını kullanır.',
+    e_h:'Bütçenin gerçekte nereye kadar yettiğini gör.', e_d:'Enfarena (Enflasyon Arenası), resmi TÜİK enflasyon oranlarını her harcama kalemine uygular; ay sonunda ne kaldığını ve bütçenin kaç ay yeteceğini gösterir. Ücretsiz, hesap gerekmez, veriler cihazda kalır.',
     e_f1:'Bütçe hayatta kalma simülatörü', e_f2:'2026 dilimleriyle brütten nete maaş', e_f3:'26 bölgede fiyat seviyeleri', e_f4:'24 aylık enflasyon grafiği',
     e_a:'Geçim maliyetini takip eden, Türkiye\'deki maaşlı haneler.', e_o:'Banka ve fintech sponsorluğu, İK ve bordro entegrasyonları, haber siteleri için gömülebilir hesaplayıcılar.',
-    e_b:'Enflasyon Arenası\'nı aç ↗',
+    e_b:'Enfarena\'yı aç ↗',
     f_dh:'Bir büyüklük farkı ne kadar eder?', f_tag:'M5.0 ile karşılaştırma', f_l:'Büyüklük',
     f_n:'Her 1,0\'lık artış yaklaşık 32 kat daha fazla enerji açığa çıkarır. FayAtlas büyüklükleri karşılaştırır, tarihi depremleri oynatır ve en yakın fayı bulur.',
     f_h:'Evinin altındaki zemini anla.', f_d:'Diri faylar ve depremler için etkileşimli harita. Herhangi bir konuma en yakın fayı bul, tarihi depremleri izle, 6 Şubat 2023 depremlerini takip et ve en yakın toplanma alanını gör.',
@@ -336,6 +407,14 @@ footer{border-top:1px solid var(--line);padding-bottom:28px}
     f_b:'FayAtlas\'ı aç ↗',
     p_h:'Markanı soruların sorulduğu yere taşı.', p_l:'Her ürün insanlara tam karar verdikleri anda ulaşır: günü nerede geçirecekleri, bütçeyi nasıl uzatacakları, nerede yaşayacakları. Birlikte çalışmanın üç yolu var.',
     o1p:'Ürünün içinde, kitlesine uygun ve açıkça etiketlenmiş bir yerleşim: TowelTax\'ta bir beach club, Enfarena\'da bir banka, FayAtlas\'ta bir sigorta şirketi.', o2p:'Aracı kendi adıyla sunmak isteyen yayıncılar, işverenler ve platformlar için beyaz etiketli hesaplayıcılar, haritalar ve veri akışları.', o3p:'Bir ürünü birlikte ileri taşıyalım: ortak geliştirilen bir özellikten ürünün ve alan adının tamamen devrine kadar.',
+    o1g:'İçerir: etiketli kart veya listeleme, sezonluk ya da aylık yerleşim', o2g:'İçerir: gömülebilir araç, beyaz etiket lisansı, özel veri akışı', o3g:'İçerir: ortak geliştirilen özellik, pilot ya da alan adıyla birlikte tam devir',
+    pvh:'Nasıl görünebilir?', pvt:'Örnek · hayali marka', m1:'Halk plajı · Çeşme', m1v:'Ücretsiz', m2:'Beach club · Çeşme', m2v:'Giriş + min. harcama', m6:'Beach club · Alaçatı', m6v:'Giriş + min. harcama', m3:'Öne çıkan · sponsorlu', m4:'Örnek Beach Club · Çeşme', m5:'Şezlong rezervasyonu, günlük giriş ve menü tek dokunuşta',
+    pv1:'Beach club, TowelTax\'ta kendi kasabasının en üstünde, açıkça "öne çıkan" olarak işaretli görünür. Ücretsiz plajlar ve ücret bilgileri olduğu yerde kalır; ziyaretçi listeye güvenir, kulüp ilk sırada görülür.',
+    pv2:'Araç senin sitende, senin renklerin ve adınla çalışır. Yukarıdaki kod yapıyı gösteriyor; gerçek gömme her iş ortağı için ayrıca kurulur.',
+    st1:'Kapsam', st1s:'Ürünü ve hedefi seç', st2:'Pilot', st2s:'Bir özelliği birlikte geliştir', st3:'Büyüt ya da devral', st3s:'Birlikte büyüt veya ürünü ve alan adını devral',
+    pv3:'Tek bir ortak özellikten ürünün, kodunun ve alan adının tamamen devrine kadar.',
+    pledge:'Editoryal bağımsızlık: sponsorluklar her zaman etiketlenir; plaj listelerini, enflasyon hesabını veya fay verisini asla değiştirmez.',
+    who:'dolapta.com\'u, Aargau, İsviçre\'de yaşayan Türkiyeli bir finans profesyoneli olan Burak geliştiriyor. Her ürün kamu verisinden ve insanların gerçekten sorduğu tek bir sorudan doğuyor.',
     c_h:'Ürünlerden biri ilgini mi çekti?', c_b:'Bana mesaj gönder',
     s1:'1. Hangi ürünler?', s2:'2. Ne tür bir iş birliği?', s3:'3. Sen kimsin? (isteğe bağlı)',
     o_t:'Plaj ve seyahat', o_e:'Bütçe ve maaş', o_f:'Ev ve güvenlik',
@@ -346,23 +425,23 @@ footer{border-top:1px solid var(--line);padding-bottom:28px}
   /* index 0-2 = products, 3 = dolapta.com */
   const VIS = {
     en:['Nobody on the Turkish coast should be surprised by the bill after sitting down. TowelTax puts paid clubs and free public beaches side by side on one map, so a beach day is easy to plan.',
-        'Turning inflation from a headline number into something you can see in your own budget. Enflasyon Arenası uses official TÜİK data to show, in seconds, how far a salary really goes today.',
+        'Turning inflation from a headline number into something you can see in your own budget. Enfarena uses official TÜİK data to show, in seconds, how far a salary really goes today.',
         'Making earthquake risk clear for everyone. FayAtlas brings active faults, past earthquakes and assembly areas together on one open map, so people can make informed decisions about their homes.',
         'dolapta.com is an independent studio turning everyday questions in Türkiye into simple, open products. Each one answers a single question and turns public data into a page anyone understands.'],
     tr:['Türkiye kıyısında kimse şezlonga oturduktan sonra hesapla şaşırmasın. TowelTax, ücretli kulüplerle ücretsiz halk plajlarını tek haritada yan yana koyarak plaj gününü planlanabilir kılıyor.',
-        'Enflasyonu bir manşet rakamından herkesin kendi bütçesinde görebildiği bir gerçeğe dönüştürmek. Enflasyon Arenası, resmi TÜİK verisiyle maaşının nereye kadar yettiğini saniyeler içinde gösteriyor.',
+        'Enflasyonu bir manşet rakamından herkesin kendi bütçesinde görebildiği bir gerçeğe dönüştürmek. Enfarena, resmi TÜİK verisiyle maaşının nereye kadar yettiğini saniyeler içinde gösteriyor.',
         'Deprem riskini herkes için anlaşılır kılmak. FayAtlas diri fayları, geçmiş depremleri ve toplanma alanlarını tek açık haritada birleştirerek insanların evleri hakkında bilinçli karar vermesine yardım ediyor.',
         'dolapta.com, Türkiye\'de her gün sorulan soruları sade ve açık ürünlere dönüştüren bağımsız bir stüdyo. Her ürün tek bir soruya odaklanıyor ve kamu verisini herkesin bir dakikada anlayacağı bir sayfaya çeviriyor.']
   };
   let visShown = null, visLang = '';
   const DYN = {
-    cap:{en:['TowelTax · beach prices on one map','Enflasyon Arenası · inflation vs your budget','FayAtlas · faults and earthquakes of Türkiye','dolapta.com · three products, one studio'],tr:['TowelTax · plaj fiyatları tek haritada','Enflasyon Arenası · enflasyon ve bütçen','FayAtlas · Türkiye\'nin fay ve deprem atlası','dolapta.com · üç ürün, tek stüdyo']},
+    cap:{en:['TowelTax · beach prices on one map','Enfarena · inflation vs your budget','FayAtlas · faults and earthquakes of Türkiye','dolapta.com · three products, one studio'],tr:['TowelTax · plaj fiyatları tek haritada','Enfarena · enflasyon ve bütçen','FayAtlas · Türkiye\'nin fay ve deprem atlası','dolapta.com · üç ürün, tek stüdyo']},
     paid:{en:'Sample beach club · entrance + minimum spend',tr:'Örnek beach club · giriş + minimum harcama'},
     free:{en:'Sample public beach · free',tr:'Örnek halk plajı · ücretsiz'},
     lost:{en:(l,p)=>`in today's money · ${p}% of the salary gone`,tr:(l,p)=>`bugünün parasıyla · maaşın %${p}'i eridi`},
     mag:{en:m=>`more energy than an M5.0`,tr:m=>`M5.0'dan daha fazla enerji`},
     magLess:{en:'less energy than an M5.0',tr:'M5.0\'dan daha az enerji'},
-    prods:['TowelTax','Enflasyon Arenası','FayAtlas'],
+    prods:['TowelTax','Enfarena','FayAtlas'],
     kinds:{en:['sponsorship','embedding or licensing','co-building or acquisition'],tr:['sponsorluk','gömme veya lisanslama','birlikte geliştirme veya devralma']},
     copied:{en:'Copied',tr:'Kopyalandı'}, copyFail:{en:'Select the text to copy',tr:'Metni seçip kopyala'}
   };
@@ -388,6 +467,7 @@ footer{border-top:1px solid var(--line);padding-bottom:28px}
         const k = +e.dataset.k;
         e.textContent = VIS[lang][k];
         const was = e.classList.contains('on');
+        e.setAttribute('aria-hidden', String(k !== cur));
         if (k === cur) { e.classList.remove('out'); e.classList.add('on'); }
         else if (was) { e.classList.remove('on'); e.classList.add('out'); setTimeout(() => e.classList.remove('out'), 600); }
       });
@@ -488,7 +568,8 @@ footer{border-top:1px solid var(--line);padding-bottom:28px}
     let W = 0, H = 0, gap = 12;
     const m = {x:-999, y:-999};
     el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); m.x = e.clientX - r.left; m.y = e.clientY - r.top; if (kind === 'towel') tip(m, W, H); if (RM) draw(2); });
-    el.addEventListener('pointerleave', () => { m.x = m.y = -999; if (kind === 'towel') $('#ttip').classList.remove('on'); if (RM) draw(2); });
+    el.addEventListener('pointerdown', e => { if (kind !== 'towel') return; const r = el.getBoundingClientRect(); tip({x:e.clientX - r.left, y:e.clientY - r.top}, W, H); });
+    el.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; m.x = m.y = -999; if (kind === 'towel') $('#ttip').classList.remove('on'); if (RM) draw(2); });
     const size = () => {
       const dpr = Math.min(devicePixelRatio || 1, 2);
       W = el.clientWidth; H = el.clientHeight;
@@ -536,7 +617,7 @@ footer{border-top:1px solid var(--line);padding-bottom:28px}
 
   const tip = (m, W, H) => {
     const tt = $('#ttip');
-    let best = null, bd = 30;
+    let best = null, bd = 44;
     pins.forEach(([px, py, ty]) => { if (S.filter !== 'all' && S.filter !== ty) return; const d = Math.hypot(px * W - m.x, py * H - m.y); if (d < bd) { bd = d; best = [px * W, py * H, ty]; } });
     if (!best) { tt.classList.remove('on'); return; }
     tt.textContent = DYN[best[2]][lang];
@@ -582,13 +663,20 @@ footer{border-top:1px solid var(--line);padding-bottom:28px}
     location.href = 'mailto:burak@black.com?subject=' + encodeURIComponent(subj);
   }));
 
+  /* ---------- partnership preview tabs ---------- */
+  $$('.of').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.o;
+    $$('.of').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    $$('.pvb').forEach(x => { x.hidden = x.dataset.p !== k; });
+  }));
+
   /* ---------- language ---------- */
   const langBtns = $$('.lang button');
   const setLang = (l) => {
     lang = l;
     tEls.forEach(e => { e.textContent = l === 'tr' ? (TR[e.dataset.i] ?? e.dataset.en) : e.dataset.en; });
     document.documentElement.lang = l;
-    document.title = l === 'tr' ? 'dolapta.com — Ürünler' : 'dolapta.com — Products';
+    document.title = l === 'tr' ? 'dolapta.com — Türkiye için bağımsız veri ürünleri: TowelTax, Enfarena, FayAtlas' : 'dolapta.com — Independent data products for Türkiye: TowelTax, Enfarena, FayAtlas';
     langBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
     caption(); updInf(); updMag();
     try { localStorage.setItem('dolapta-lang', l); } catch (e) {}
