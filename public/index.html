@@ -202,6 +202,58 @@ footer{border-top:1px solid var(--line);padding-bottom:28px}
 .screen{height:280px}
 .q small{display:none}
 }
+
+/* ---- v3 structure (gemini.com-style flow) ---- */
+.hero{padding-top:120px}
+.hero h1{font-size:clamp(38px,4.6vw,64px);line-height:1.02;letter-spacing:-.03em}
+.qs{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.q{width:auto;min-height:44px;padding:8px 16px;border-radius:22px}
+.hb{margin-top:26px}
+.sec{border-top:1px solid var(--line)}
+.sh{display:grid;gap:12px;margin-bottom:32px;max-width:44em}
+.sh h2{font-size:clamp(32px,4vw,52px)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:16px;padding:22px;border-radius:22px;background:var(--p1);border:1px solid var(--line);transition:border-color .25s,translate .25s}
+.card:hover{border-color:var(--c);translate:0 -3px}
+.ct{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ct h3{font-size:30px;color:var(--c)}
+.cq{margin:0;font-size:18px}
+.bigs{display:grid;gap:4px}
+.bigs b{font:900 clamp(40px,4.4vw,56px)/1 Doto,monospace;color:var(--c);white-space:nowrap}
+.bigs span{color:var(--mute);font-size:14px;font-family:"Inter Tight",system-ui,sans-serif}
+.tile{margin-top:auto;border-radius:14px;background:var(--bg);border:1px solid var(--line);padding:4px 14px}
+.tr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;font-size:14px}
+.tr+.tr{border-top:1px solid var(--line)}
+.tr b{font-weight:600;color:var(--c);white-space:nowrap}.tr b.fr{color:var(--sky)}.tr .nb{color:var(--lilac)}
+.bar{height:8px;border-radius:4px;background:var(--line);margin:4px 0 12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--lilac);border-radius:4px}
+.rings{position:relative;width:34px;height:20px}.rings i{position:absolute;left:50%;top:50%;border:1.5px solid var(--sky);border-radius:50%;translate:-50% -50%}
+.rings i:nth-child(1){width:6px;height:6px;background:var(--sky)}.rings i:nth-child(2){width:14px;height:14px;opacity:.6}.rings i:nth-child(3){width:22px;height:22px;opacity:.3}
+.cf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.lk{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--c);background:transparent;color:var(--ink);cursor:pointer;font-size:14px}
+.lk:hover{background:var(--c);color:var(--bg)}
+.lk2{font-size:14px;color:var(--mute);text-decoration:none}.lk2:hover{color:var(--ink)}
+.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:26px;background:var(--p1);border:1px solid var(--line);margin-bottom:24px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 20px;border-radius:22px;border:0;background:transparent;color:var(--mute);cursor:pointer;font-size:15px}
+.tabs button[aria-selected=true]{background:var(--c);color:var(--bg)}
+.panel[hidden]{display:none}
+.panel .ph h2{font-size:clamp(34px,4.4vw,56px)}
+.src{list-style:none;margin:0 0 28px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.src li{padding:10px 18px;border-radius:22px;border:1px solid var(--line);background:var(--p1);font-weight:500;color:var(--mute)}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.feat>div{padding:22px;border-radius:20px;background:var(--p1);border:1px solid var(--line)}
+.feat i{display:block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-bottom:16px}
+.feat h3{font-size:20px;margin-bottom:8px}.feat p{margin:0;color:var(--mute);font-size:15px}
+#contact .cta{margin-top:0}
+#contact h2{font-size:clamp(30px,3.6vw,46px)}
+.fcols{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:28px}
+.fcols h4{margin:0 0 10px;font-size:14px;font-weight:500;color:var(--mute)}
+.fcols ul{list-style:none;margin:0;padding:0}
+.fcols li a{display:inline-flex;min-height:36px;align-items:center;text-decoration:none;font-size:15px}
+.fcols li a:hover{color:var(--butter)}
+.fs{margin:12px 0 0;color:var(--mute)}
+.fcols .big{font-size:clamp(44px,6vw,84px)}
+@media (max-width:900px){.cards,.feat{grid-template-columns:minmax(0,1fr)}.fcols{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}.fcols>div:first-child{grid-column:1/-1}}
+@media (max-width:600px){.tabs{display:flex}.tabs button{flex:1;padding:0 10px}}
 </style>
 </head>
 <body>
@@ -212,23 +264,25 @@ footer{border-top:1px solid var(--line);padding-bottom:28px}
   <a class="l" href="#toweltax">TowelTax</a>
   <a class="l" href="#enfarena">Enfarena</a>
   <a class="l" href="#fayatlas">FayAtlas</a>
+  <a class="l" href="#partner" data-i="navp">Partner</a>
   <div class="lang" role="group" aria-label="Language / Dil">
     <button type="button" data-l="tr" aria-pressed="false">TR</button>
     <button type="button" data-l="en" aria-pressed="true">EN</button>
   </div>
-  <a class="l go" href="#partner" data-i="navp">Partner</a>
+  <a class="l go" href="#contact" data-i="navc">Get in touch</a>
 </nav>
 
 <header class="band hero" id="top">
   <div class="wrap hg">
     <div>
-      <h1><span data-i="h1a">Three small products.</span> <em data-i="h1b">Three real questions.</em></h1>
+      <h1 data-i="h1">Every question, answered with data.</h1>
       <div class="vis" id="vis" aria-live="polite"><p data-k="3"></p><p data-k="0"></p><p data-k="1"></p><p data-k="2"></p></div>
       <div class="qs" role="group" aria-label="Questions">
-        <button class="q" type="button" data-n="0" aria-pressed="false" style="--c:var(--peach)"><i></i><span data-i="q1">What will a beach day cost me?</span><small>TowelTax</small></button>
-        <button class="q" type="button" data-n="1" aria-pressed="false" style="--c:var(--lilac)"><i></i><span data-i="q2">Will my salary last this month?</span><small>Enfarena</small></button>
-        <button class="q" type="button" data-n="2" aria-pressed="false" style="--c:var(--sky)"><i></i><span data-i="q3">Is there a fault line under my home?</span><small>FayAtlas</small></button>
+        <button class="q" type="button" data-n="0" aria-pressed="false" style="--c:var(--peach)"><i></i><span data-i="q1">What will a beach day cost me?</span></button>
+        <button class="q" type="button" data-n="1" aria-pressed="false" style="--c:var(--lilac)"><i></i><span data-i="q2">Will my salary last this month?</span></button>
+        <button class="q" type="button" data-n="2" aria-pressed="false" style="--c:var(--sky)"><i></i><span data-i="q3">Is there a fault line under my home?</span></button>
       </div>
+      <div class="btns hb"><a class="btn w" href="#products" data-i="cta1">Explore products</a><a class="btn" href="#partner" data-i="cta2">Partner with us</a></div>
     </div>
     <div class="screen">
       <canvas id="hc" aria-label="TowelTax, Enfarena, FayAtlas"></canvas>
@@ -237,125 +291,157 @@ footer{border-top:1px solid var(--line);padding-bottom:28px}
   </div>
 </header>
 
-<!-- TowelTax -->
-<section class="band pr" id="toweltax" style="--c:var(--peach)">
+<section class="band sec" id="products">
   <div class="wrap">
-    <div class="ph"><h2 class="dot">TowelTax</h2><p data-i="t_q">What's the tax on laying your towel?</p></div>
-    <div class="pg">
-      <div class="demo">
-        <div class="dh"><b data-i="t_dh">Filter the coast</b><span class="tag" data-i="illus">Illustration · real data on the site</span></div>
-        <div class="fld" id="tf"><canvas data-f="towel" aria-label="Beach map illustration"></canvas><div class="tip" id="ttip"></div></div>
-        <div class="ctl">
-          <div class="seg" role="group" aria-label="Filter" id="tseg">
-            <button type="button" data-v="all" aria-pressed="true" data-i="t_all">All beaches</button>
-            <button type="button" data-v="paid" aria-pressed="false" data-i="t_paid">Beach clubs</button>
-            <button type="button" data-v="free" aria-pressed="false" data-i="t_free">Free public beaches</button>
-          </div>
-          <p class="note" data-i="t_n">Tap or hover a pin. On TowelTax every club shows its entrance fee and minimum spend, right next to the free beaches.</p>
-        </div>
-      </div>
-      <div class="pitch">
-        <h3 data-i="t_h">Plan the beach day before you reach the sunbed.</h3>
-        <p class="d" data-i="t_d">A 2026 guide to the Turkish coast that puts beach-club entrance fees and minimum-spend rules on one map, beside the free public beaches.</p>
-        <ul class="st"><li><b>171</b><span data-i="t_s1">beaches: 71 paid, 100 free</span></li><li><b>30</b><span data-i="t_s2">coastal towns</span></li><li><b>2</b><span data-i="t_s3">languages, EN and TR</span></li></ul>
-        <ul class="fe"><li data-i="t_f1">Paid clubs and free beaches on one map</li><li data-i="t_f2">Entrance fees and minimum spend</li><li data-i="t_f3">Map and list views, airports and ports</li><li>English · Türkçe</li></ul>
-        <div class="who"><div><b data-i="aud">Audience</b><span data-i="t_a">Holidaymakers and expats planning beach days on the Turkish coast.</span></div><div><b data-i="opp">Partnership openings</b><span data-i="t_o">Featured beach-club listings, hotel and travel placements, seasonal sponsorship.</span></div></div>
-        <div class="btns"><a class="btn w" target="_blank" rel="noopener" href="https://toweltax.com" data-i="t_b">Open TowelTax ↗</a><button class="btn" type="button" data-pp="0" data-i="spons">Sponsor this</button></div>
-      </div>
+    <div class="sh"><h2 data-i="pr_h">Every question. One studio.</h2><p class="sub" data-i="pr_s">Three independent tools built on public data. Free to use, live today.</p></div>
+    <div class="cards">
+      <article class="card" style="--c:var(--peach)">
+        <div class="ct"><h3 class="dot">TowelTax</h3><span class="tag" data-i="c1t">Beaches</span></div>
+        <p class="cq" data-i="q1">What will a beach day cost me?</p>
+        <div class="bigs"><b>171</b><span data-i="c1s">beaches across 30 coastal towns</span></div>
+        <div class="tile"><div class="tr"><span data-i="m1g">Public beach</span><b class="fr" data-i="m1v">Free</b></div><div class="tr"><span data-i="m2g">Beach club</span><b data-i="m2v">Entry + min. spend</b></div></div>
+        <div class="cf"><button class="lk" type="button" data-go="0" data-i="cgo">Try the demo →</button><a class="lk2" target="_blank" rel="noopener" href="https://toweltax.com">toweltax.com ↗</a></div>
+      </article>
+      <article class="card" style="--c:var(--lilac)">
+        <div class="ct"><h3 class="dot">Enfarena</h3><span class="tag" data-i="c2t">Budgets</span></div>
+        <p class="cq" data-i="q2">Will my salary last this month?</p>
+        <div class="bigs"><b>81</b><span data-i="c2s">provinces and 33 European cities compared</span></div>
+        <div class="tile"><div class="tr"><span>₺50,000 → <b class="nb">₺38,462</b></span><span class="tag" data-i="c2x">at 30% · example</span></div><div class="bar"><i style="width:77%"></i></div></div>
+        <div class="cf"><button class="lk" type="button" data-go="1" data-i="cgo">Try the demo →</button><a class="lk2" target="_blank" rel="noopener" href="https://enfarena.com">enfarena.com ↗</a></div>
+      </article>
+      <article class="card" style="--c:var(--sky)">
+        <div class="ct"><h3 class="dot">FayAtlas</h3><span class="tag" data-i="c3t">Earthquakes</span></div>
+        <p class="cq" data-i="q3">Is there a fault line under my home?</p>
+        <div class="bigs"><b>~98k</b><span data-i="c3s">earthquakes since Feb 2023, from AFAD</span></div>
+        <div class="tile"><div class="tr"><span data-i="c3a">M7.0 vs M5.0</span><b>×1,000</b></div><div class="tr"><span class="tag" data-i="c3b">energy released</span><span class="rings"><i></i><i></i><i></i></span></div></div>
+        <div class="cf"><button class="lk" type="button" data-go="2" data-i="cgo">Try the demo →</button><a class="lk2" target="_blank" rel="noopener" href="https://fayatlas.com">fayatlas.com ↗</a></div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- Enfarena -->
-<section class="band pr" id="enfarena" style="--c:var(--lilac)">
+<section class="band sec" id="try">
   <div class="wrap">
-    <div class="ph"><h2 class="dot">Enfarena</h2><p data-i="e_q">Will you make it through this month?</p></div>
-    <div class="pg">
-      <div class="demo">
-        <div class="dh"><b data-i="e_dh">What is your salary worth in a year?</b><span class="tag" data-i="e_tag">Each dot = 1% of your salary</span></div>
-        <div class="fld"><canvas data-f="inf" aria-label="100 dots showing purchasing power"></canvas></div>
-        <div class="ctl">
-          <div class="row">
-            <label class="f"><span data-i="e_l1">Monthly net salary (₺)</span><input type="number" id="sal" inputmode="numeric" min="0" step="1000" value="50000"></label>
-            <label class="f"><span><span data-i="e_l2">Annual inflation</span> · <b id="rv">30%</b></span><input type="range" id="rate" min="0" max="100" step="1" value="30"></label>
-          </div>
-          <div class="out"><strong id="eo">₺38,462</strong><span id="es"></span></div>
-          <p class="note" data-i="e_n">Example rate you can change. Enfarena uses official TÜİK rates for each spending category.</p>
-        </div>
-      </div>
-      <div class="pitch">
-        <h3 data-i="e_h">See how far a budget really goes.</h3>
-        <p class="d" data-i="e_d">Enfarena (Enflasyon Arenası) applies official TÜİK inflation rates to every spending category, then shows what is left at month end and how many months a budget will last. Free, no account, data stays on the device.</p>
-        <ul class="st"><li><b>81</b><span data-i="e_s1">provinces compared</span></li><li><b>33</b><span data-i="e_s2">European cities</span></li><li><b>24</b><span data-i="e_s3">months of TÜİK data</span></li></ul>
-        <ul class="fe"><li data-i="e_f1">Budget survival simulator</li><li data-i="e_f2">Gross-to-net salary with 2026 brackets</li><li data-i="e_f3">Price levels across 26 regions</li><li data-i="e_f4">24-month inflation chart</li></ul>
-        <div class="who"><div><b data-i="aud">Audience</b><span data-i="e_a">Salaried households in Türkiye tracking the real cost of living.</span></div><div><b data-i="opp">Partnership openings</b><span data-i="e_o">Bank and fintech sponsorship, HR and payroll integrations, embeddable calculators for news sites.</span></div></div>
-        <div class="btns"><a class="btn w" target="_blank" rel="noopener" href="https://enfarena.com" data-i="e_b">Open Enfarena ↗</a><button class="btn" type="button" data-pp="1" data-i="spons">Sponsor this</button></div>
-      </div>
+    <div class="sh"><h2 data-i="try_h">Try before you visit.</h2><p class="sub" data-i="try_s">Each product, working right here. Change a number and watch it answer.</p></div>
+    <div class="tabs" role="tablist" aria-label="Products">
+      <button type="button" role="tab" aria-selected="true" data-t="0" style="--c:var(--peach)">TowelTax</button>
+      <button type="button" role="tab" aria-selected="false" data-t="1" style="--c:var(--lilac)">Enfarena</button>
+      <button type="button" role="tab" aria-selected="false" data-t="2" style="--c:var(--sky)">FayAtlas</button>
     </div>
+    <div class="panel" role="tabpanel" id="toweltax" data-p="0" style="--c:var(--peach)"><div class="ph"><h2 class="dot">TowelTax</h2><p data-i="t_q">What's the tax on laying your towel?</p></div><div class="pg">
+<div class="demo">
+<div class="dh"><b data-i="t_dh">Filter the coast</b><span class="tag" data-i="illus">Illustration · real data on the site</span></div>
+<div class="fld" id="tf"><canvas aria-label="Beach map illustration" data-f="towel"></canvas><div class="tip" id="ttip"></div></div>
+<div class="ctl">
+<div aria-label="Filter" class="seg" id="tseg" role="group">
+<button aria-pressed="true" data-i="t_all" data-v="all" type="button">All beaches</button>
+<button aria-pressed="false" data-i="t_paid" data-v="paid" type="button">Beach clubs</button>
+<button aria-pressed="false" data-i="t_free" data-v="free" type="button">Free public beaches</button>
+</div>
+<p class="note" data-i="t_n">Tap or hover a pin. On TowelTax every club shows its entrance fee and minimum spend, right next to the free beaches.</p>
+</div>
+</div>
+<div class="pitch">
+<h3 data-i="t_h">Plan the beach day before you reach the sunbed.</h3>
+<p class="d" data-i="t_d">A 2026 guide to the Turkish coast that puts beach-club entrance fees and minimum-spend rules on one map, beside the free public beaches.</p>
+<ul class="st"><li><b>171</b><span data-i="t_s1">beaches: 71 paid, 100 free</span></li><li><b>30</b><span data-i="t_s2">coastal towns</span></li><li><b>2</b><span data-i="t_s3">languages, EN and TR</span></li></ul>
+<ul class="fe"><li data-i="t_f1">Paid clubs and free beaches on one map</li><li data-i="t_f2">Entrance fees and minimum spend</li><li data-i="t_f3">Map and list views, airports and ports</li><li>English · Türkçe</li></ul>
+<div class="who"><div><b data-i="aud">Audience</b><span data-i="t_a">Holidaymakers and expats planning beach days on the Turkish coast.</span></div><div><b data-i="opp">Partnership openings</b><span data-i="t_o">Featured beach-club listings, hotel and travel placements, seasonal sponsorship.</span></div></div>
+<div class="btns"><a class="btn w" data-i="t_b" href="https://toweltax.com" rel="noopener" target="_blank">Open TowelTax ↗</a><button class="btn" data-i="spons" data-pp="0" type="button">Sponsor this</button></div>
+</div>
+</div></div>
+    <div class="panel" role="tabpanel" id="enfarena" data-p="1" style="--c:var(--lilac)" hidden><div class="ph"><h2 class="dot">Enfarena</h2><p data-i="e_q">Will you make it through this month?</p></div><div class="pg">
+<div class="demo">
+<div class="dh"><b data-i="e_dh">What is your salary worth in a year?</b><span class="tag" data-i="e_tag">Each dot = 1% of your salary</span></div>
+<div class="fld"><canvas aria-label="100 dots showing purchasing power" data-f="inf"></canvas></div>
+<div class="ctl">
+<div class="row">
+<label class="f"><span data-i="e_l1">Monthly net salary (₺)</span><input id="sal" inputmode="numeric" min="0" step="1000" type="number" value="50000"/></label>
+<label class="f"><span><span data-i="e_l2">Annual inflation</span> · <b id="rv">30%</b></span><input id="rate" max="100" min="0" step="1" type="range" value="30"/></label>
+</div>
+<div class="out"><strong id="eo">₺38,462</strong><span id="es"></span></div>
+<p class="note" data-i="e_n">Example rate you can change. Enfarena uses official TÜİK rates for each spending category.</p>
+</div>
+</div>
+<div class="pitch">
+<h3 data-i="e_h">See how far a budget really goes.</h3>
+<p class="d" data-i="e_d">Enfarena (Enflasyon Arenası) applies official TÜİK inflation rates to every spending category, then shows what is left at month end and how many months a budget will last. Free, no account, data stays on the device.</p>
+<ul class="st"><li><b>81</b><span data-i="e_s1">provinces compared</span></li><li><b>33</b><span data-i="e_s2">European cities</span></li><li><b>24</b><span data-i="e_s3">months of TÜİK data</span></li></ul>
+<ul class="fe"><li data-i="e_f1">Budget survival simulator</li><li data-i="e_f2">Gross-to-net salary with 2026 brackets</li><li data-i="e_f3">Price levels across 26 regions</li><li data-i="e_f4">24-month inflation chart</li></ul>
+<div class="who"><div><b data-i="aud">Audience</b><span data-i="e_a">Salaried households in Türkiye tracking the real cost of living.</span></div><div><b data-i="opp">Partnership openings</b><span data-i="e_o">Bank and fintech sponsorship, HR and payroll integrations, embeddable calculators for news sites.</span></div></div>
+<div class="btns"><a class="btn w" data-i="e_b" href="https://enfarena.com" rel="noopener" target="_blank">Open Enfarena ↗</a><button class="btn" data-i="spons" data-pp="1" type="button">Sponsor this</button></div>
+</div>
+</div></div>
+    <div class="panel" role="tabpanel" id="fayatlas" data-p="2" style="--c:var(--sky)" hidden><div class="ph"><h2 class="dot">FayAtlas</h2><p data-i="f_q">An open atlas of Türkiye's faults and earthquakes.</p></div><div class="pg">
+<div class="demo">
+<div class="dh"><b data-i="f_dh">How much bigger is one magnitude?</b><span class="tag" data-i="f_tag">Compared with M5.0</span></div>
+<div class="fld"><canvas aria-label="Seismic waves from an epicentre on a fault line" data-f="fay"></canvas></div>
+<div class="ctl">
+<label class="f"><span><span data-i="f_l">Magnitude</span> · <b id="mv">M 7.0</b></span><input id="mag" max="8" min="4" step="0.1" type="range" value="7"/></label>
+<div class="out"><strong id="fo">×1,000</strong><span id="fs"></span></div>
+<p class="note" data-i="f_n">Each step of 1.0 releases about 32 times more energy. FayAtlas compares magnitudes, replays historic quakes and finds your nearest fault.</p>
+</div>
+</div>
+<div class="pitch">
+<h3 data-i="f_h">Understand the ground under your home.</h3>
+<p class="d" data-i="f_d">An interactive map of active faults and earthquakes. Find the nearest fault to any location, replay historic quakes, follow the 6 February 2023 sequence and find the closest assembly area.</p>
+<ul class="st"><li><b>~98k</b><span data-i="f_s1">quakes since Feb 2023 (AFAD)</span></li><li><b>4</b><span data-i="f_s2">sources: MTA, AFAD, Kandilli, USGS</span></li><li><b>7</b><span data-i="f_s3">day live quake view</span></li></ul>
+<ul class="fe"><li data-i="f_f1">Active faults with an impact layer</li><li data-i="f_f2">Recent AFAD earthquakes, filterable</li><li data-i="f_f3">Assembly areas and coordinate search</li><li data-i="f_f4">Step-by-step preparedness checklist</li></ul>
+<div class="who"><div><b data-i="aud">Audience</b><span data-i="f_a">Residents, families and property buyers who want to understand local seismic risk.</span></div><div><b data-i="opp">Partnership openings</b><span data-i="f_o">Insurance and real-estate partnerships, municipal and NGO preparedness programmes, data and API access.</span></div></div>
+<div class="btns"><a class="btn w" data-i="f_b" href="https://fayatlas.com" rel="noopener" target="_blank">Open FayAtlas ↗</a><button class="btn" data-i="spons" data-pp="2" type="button">Sponsor this</button></div>
+</div>
+</div></div>
   </div>
 </section>
 
-<!-- FayAtlas -->
-<section class="band pr" id="fayatlas" style="--c:var(--sky)">
+<section class="band sec pt" id="partner">
   <div class="wrap">
-    <div class="ph"><h2 class="dot">FayAtlas</h2><p data-i="f_q">An open atlas of Türkiye's faults and earthquakes.</p></div>
-    <div class="pg">
-      <div class="demo">
-        <div class="dh"><b data-i="f_dh">How much bigger is one magnitude?</b><span class="tag" data-i="f_tag">Compared with M5.0</span></div>
-        <div class="fld"><canvas data-f="fay" aria-label="Seismic waves from an epicentre on a fault line"></canvas></div>
-        <div class="ctl">
-          <label class="f"><span><span data-i="f_l">Magnitude</span> · <b id="mv">M 7.0</b></span><input type="range" id="mag" min="4" max="8" step="0.1" value="7"></label>
-          <div class="out"><strong id="fo">×1,000</strong><span id="fs"></span></div>
-          <p class="note" data-i="f_n">Each step of 1.0 releases about 32 times more energy. FayAtlas compares magnitudes, replays historic quakes and finds your nearest fault.</p>
-        </div>
-      </div>
-      <div class="pitch">
-        <h3 data-i="f_h">Understand the ground under your home.</h3>
-        <p class="d" data-i="f_d">An interactive map of active faults and earthquakes. Find the nearest fault to any location, replay historic quakes, follow the 6 February 2023 sequence and find the closest assembly area.</p>
-        <ul class="st"><li><b>~98k</b><span data-i="f_s1">quakes since Feb 2023 (AFAD)</span></li><li><b>4</b><span data-i="f_s2">sources: MTA, AFAD, Kandilli, USGS</span></li><li><b>7</b><span data-i="f_s3">day live quake view</span></li></ul>
-        <ul class="fe"><li data-i="f_f1">Active faults with an impact layer</li><li data-i="f_f2">Recent AFAD earthquakes, filterable</li><li data-i="f_f3">Assembly areas and coordinate search</li><li data-i="f_f4">Step-by-step preparedness checklist</li></ul>
-        <div class="who"><div><b data-i="aud">Audience</b><span data-i="f_a">Residents, families and property buyers who want to understand local seismic risk.</span></div><div><b data-i="opp">Partnership openings</b><span data-i="f_o">Insurance and real-estate partnerships, municipal and NGO preparedness programmes, data and API access.</span></div></div>
-        <div class="btns"><a class="btn w" target="_blank" rel="noopener" href="https://fayatlas.com" data-i="f_b">Open FayAtlas ↗</a><button class="btn" type="button" data-pp="2" data-i="spons">Sponsor this</button></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Partner -->
-<section class="band pt pr" id="partner">
-  <div class="wrap">
-    <h2 data-i="p_h">Put your brand where the questions are asked.</h2>
-    <p class="sub" data-i="p_l">Each product reaches people at the exact moment they are deciding: where to spend the day, how to stretch the budget, where to live. There are three ways to work together.</p>
-    <div class="offers" role="tablist" aria-label="Partnership types">
-      <button class="of" type="button" role="tab" aria-selected="true" data-o="0" style="--c:var(--peach)"><span class="n">A</span><span class="oh" data-i="k1">Sponsor</span><span class="od" data-i="o1p">A clearly labelled placement inside a product, matched to its audience: a beach club on TowelTax, a bank on Enfarena, an insurer on FayAtlas.</span><small data-i="o1g">Includes: labelled card or listing, seasonal or monthly slots</small></button>
-      <button class="of" type="button" role="tab" aria-selected="false" data-o="1" style="--c:var(--lilac)"><span class="n">B</span><span class="oh" data-i="k2">Embed or license</span><span class="od" data-i="o2p">White-label calculators, maps and data feeds for publishers, employers and platforms that want the tool under their own name.</span><small data-i="o2g">Includes: embeddable widget, white-label licence, custom data feed</small></button>
-      <button class="of" type="button" role="tab" aria-selected="false" data-o="2" style="--c:var(--sky)"><span class="n">C</span><span class="oh" data-i="k3">Build or acquire</span><span class="od" data-i="o3p">Take a product further together, from a co-developed feature to a full handover of the product and its domain.</span><small data-i="o3g">Includes: co-developed feature, pilot, or full handover with domain</small></button>
-    </div>
-    <div class="pv" role="tabpanel" aria-live="polite">
-      <div class="pvh"><b data-i="pvh">What it could look like</b><span class="tag" data-i="pvt">Example · fictional brand</span></div>
-      <div class="pvb" data-p="0" style="--c:var(--peach)">
-        <div class="mock"><div class="mbar"><i></i><i></i><i></i><span>toweltax.com</span></div>
-          <div class="spon"><small data-i="m3">Featured · sponsored</small><b data-i="m4">Sample Beach Club · Çeşme</b><span class="sm" data-i="m5">Sunbed booking, day pass and menu in one tap</span></div>
-          <div class="mrow"><span data-i="m1">Public beach · Çeşme</span><b class="fr" data-i="m1v">Free</b></div>
-          <div class="mrow"><span data-i="m2">Beach club · Çeşme</span><b data-i="m2v">Entry + min. spend</b></div>
-          <div class="mrow"><span data-i="m6">Beach club · Alaçatı</span><b data-i="m6v">Entry + min. spend</b></div>
-        </div>
-        <p data-i="pv1">A beach club appears at the top of its town on TowelTax, clearly marked as featured. Free beaches and fee details stay exactly where they are, so visitors trust the listing and the club gets seen first.</p>
-      </div>
-      <div class="pvb" data-p="1" hidden>
-        <pre class="code"><code>&lt;iframe src="https://enfarena.com/…"
+    <div class="sh"><h2 data-i="p_h">Put your brand where the questions are asked.</h2><p class="sub" data-i="p_l">Each product reaches people at the exact moment they are deciding: where to spend the day, how to stretch the budget, where to live. There are three ways to work together.</p></div>
+    <div aria-label="Partnership types" class="offers" role="tablist">
+<button aria-selected="true" class="of" data-o="0" role="tab" style="--c:var(--peach)" type="button"><span class="n">A</span><span class="oh" data-i="k1">Sponsor</span><span class="od" data-i="o1p">A clearly labelled placement inside a product, matched to its audience: a beach club on TowelTax, a bank on Enfarena, an insurer on FayAtlas.</span><small data-i="o1g">Includes: labelled card or listing, seasonal or monthly slots</small></button>
+<button aria-selected="false" class="of" data-o="1" role="tab" style="--c:var(--lilac)" type="button"><span class="n">B</span><span class="oh" data-i="k2">Embed or license</span><span class="od" data-i="o2p">White-label calculators, maps and data feeds for publishers, employers and platforms that want the tool under their own name.</span><small data-i="o2g">Includes: embeddable widget, white-label licence, custom data feed</small></button>
+<button aria-selected="false" class="of" data-o="2" role="tab" style="--c:var(--sky)" type="button"><span class="n">C</span><span class="oh" data-i="k3">Build or acquire</span><span class="od" data-i="o3p">Take a product further together, from a co-developed feature to a full handover of the product and its domain.</span><small data-i="o3g">Includes: co-developed feature, pilot, or full handover with domain</small></button>
+</div><div aria-live="polite" class="pv" role="tabpanel">
+<div class="pvh"><b data-i="pvh">What it could look like</b><span class="tag" data-i="pvt">Example · fictional brand</span></div>
+<div class="pvb" data-p="0" style="--c:var(--peach)">
+<div class="mock"><div class="mbar"><i></i><i></i><i></i><span>toweltax.com</span></div>
+<div class="spon"><small data-i="m3">Featured · sponsored</small><b data-i="m4">Sample Beach Club · Çeşme</b><span class="sm" data-i="m5">Sunbed booking, day pass and menu in one tap</span></div>
+<div class="mrow"><span data-i="m1">Public beach · Çeşme</span><b class="fr" data-i="m1v">Free</b></div>
+<div class="mrow"><span data-i="m2">Beach club · Çeşme</span><b data-i="m2v">Entry + min. spend</b></div>
+<div class="mrow"><span data-i="m6">Beach club · Alaçatı</span><b data-i="m6v">Entry + min. spend</b></div>
+</div>
+<p data-i="pv1">A beach club appears at the top of its town on TowelTax, clearly marked as featured. Free beaches and fee details stay exactly where they are, so visitors trust the listing and the club gets seen first.</p>
+</div>
+<div class="pvb" data-p="1" hidden="">
+<pre class="code"><code>&lt;iframe src="https://enfarena.com/…"
   title="Enfarena salary calculator"
   width="100%" height="520"&gt;&lt;/iframe&gt;</code></pre>
-        <p data-i="pv2">Your site embeds the tool in your own colours and name. The snippet above shows the shape of it; the actual embed is set up per partner.</p>
-      </div>
-      <div class="pvb" data-p="2" hidden>
-        <ol class="steps"><li><b data-i="st1">Scope</b><span data-i="st1s">Pick the product and the goal</span></li><li><b data-i="st2">Pilot</b><span data-i="st2s">Build one feature together</span></li><li><b data-i="st3">Scale or hand over</b><span data-i="st3s">Grow it jointly, or take over product and domain</span></li></ol>
-        <p data-i="pv3">From a single co-developed feature to a complete transfer of the product, its code and its domain.</p>
-      </div>
+<p data-i="pv2">Your site embeds the tool in your own colours and name. The snippet above shows the shape of it; the actual embed is set up per partner.</p>
+</div>
+<div class="pvb" data-p="2" hidden="">
+<ol class="steps"><li><b data-i="st1">Scope</b><span data-i="st1s">Pick the product and the goal</span></li><li><b data-i="st2">Pilot</b><span data-i="st2s">Build one feature together</span></li><li><b data-i="st3">Scale or hand over</b><span data-i="st3s">Grow it jointly, or take over product and domain</span></li></ol>
+<p data-i="pv3">From a single co-developed feature to a complete transfer of the product, its code and its domain.</p>
+</div>
+</div><p class="pledge" data-i="pledge">Editorial independence: sponsorships are always labelled and never change beach listings, inflation math or fault data.</p>
+  </div>
+</section>
+
+<section class="band sec" id="trust">
+  <div class="wrap">
+    <div class="sh"><h2 data-i="tr_h">Built on public data.</h2><p class="sub" data-i="tr_s">Every product names its sources on the page, so anyone can check the numbers.</p></div>
+    <ul class="src" aria-label="Data sources"><li>TÜİK</li><li>Eurostat</li><li>ECB</li><li>SGK</li><li>AFAD</li><li>MTA</li><li>Kandilli</li><li>USGS</li><li>OpenStreetMap</li></ul>
+    <div class="feat">
+      <div style="--c:var(--peach)"><i></i><h3 data-i="f1h">Sources on the page</h3><p data-i="f1p">TÜİK and Eurostat for prices and wages, MTA and AFAD for faults and earthquakes, each credited where it is used.</p></div>
+      <div style="--c:var(--lilac)"><i></i><h3 data-i="f2h">Sponsors stay labelled</h3><p data-i="f2p">A sponsored card is always marked and never changes beach listings, inflation math or fault data.</p></div>
+      <div style="--c:var(--sky)"><i></i><h3 data-i="f3h">Free to use</h3><p data-i="f3p">All three are free to use. Enfarena keeps the numbers you type on your own device.</p></div>
     </div>
-    <p class="pledge" data-i="pledge">Editorial independence: sponsorships are always labelled and never change beach listings, inflation math or fault data.</p>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap">
     <div class="cta">
-      <div><h3 data-i="c_h">Interested in one of the products?</h3><p class="who2" data-i="who">dolapta.com is built by Burak, a finance professional from Türkiye based in Aargau, Switzerland. Every product starts from public data and one question people actually ask.</p></div>
+      <div><h2 data-i="c_h2">Let's build on these.</h2><p class="who2" data-i="who">dolapta.com is built by Burak, a finance professional from Türkiye based in Aargau, Switzerland. Every product starts from public data and one question people actually ask.</p></div>
       <a class="btn w" href="mailto:burak@black.com?subject=dolapta.com" data-i="c_b">Send me a message</a>
     </div>
   </div>
@@ -363,9 +449,11 @@ footer{border-top:1px solid var(--line);padding-bottom:28px}
 
 <footer class="band">
   <div class="wrap">
-    <div class="fw">
-      <p class="big" aria-hidden="true">DOLAPTA</p>
-      <div class="fl"><a target="_blank" rel="noopener" href="https://toweltax.com">TowelTax</a><a target="_blank" rel="noopener" href="https://enfarena.com">Enfarena</a><a target="_blank" rel="noopener" href="https://fayatlas.com">FayAtlas</a><a href="#partner" data-i="navp">Partner</a></div>
+    <div class="fcols">
+      <div><p class="big" aria-hidden="true">DOLAPTA</p><p class="fs" data-i="fs">Independent data products for Türkiye.</p></div>
+      <div><h4 data-i="fh1">Products</h4><ul><li><a target="_blank" rel="noopener" href="https://toweltax.com">TowelTax</a></li><li><a target="_blank" rel="noopener" href="https://enfarena.com">Enfarena</a></li><li><a target="_blank" rel="noopener" href="https://fayatlas.com">FayAtlas</a></li></ul></div>
+      <div><h4 data-i="fh2">Partner</h4><ul><li><a href="#partner" data-i="k1">Sponsor</a></li><li><a href="#partner" data-i="k2">Embed or license</a></li><li><a href="#partner" data-i="k3">Build or acquire</a></li></ul></div>
+      <div><h4 data-i="fh3">Studio</h4><ul><li><a href="#trust" data-i="fl1">Data sources</a></li><li><a href="#contact" data-i="fl2">About</a></li><li><a href="mailto:burak@black.com?subject=dolapta.com" data-i="fl3">Contact</a></li></ul></div>
     </div>
     <div class="cp"><span>© <span id="yr">2026</span> dolapta.com</span><span data-i="c_m">Built in Aargau, Switzerland</span></div>
   </div>
@@ -415,6 +503,17 @@ footer{border-top:1px solid var(--line);padding-bottom:28px}
     pv3:'Tek bir ortak özellikten ürünün, kodunun ve alan adının tamamen devrine kadar.',
     pledge:'Editoryal bağımsızlık: sponsorluklar her zaman etiketlenir; plaj listelerini, enflasyon hesabını veya fay verisini asla değiştirmez.',
     who:'dolapta.com\'u, Aargau, İsviçre\'de yaşayan Türkiyeli bir finans profesyoneli olan Burak geliştiriyor. Her ürün kamu verisinden ve insanların gerçekten sorduğu tek bir sorudan doğuyor.',
+    navc:'İletişime geç', h1:'Her soruya veriyle cevap.', cta1:'Ürünleri keşfet', cta2:'Birlikte çalışalım',
+    pr_h:'Her soru. Tek stüdyo.', pr_s:'Kamu verisiyle kurulmuş üç bağımsız araç. Ücretsiz ve bugün yayında.',
+    c1t:'Plajlar', c1s:'plaj, 30 kıyı kasabasında', m1g:'Halk plajı', m2g:'Beach club',
+    c2t:'Bütçe', c2s:'il ve 33 Avrupa şehri karşılaştırması', c2x:'%30 ile · örnek',
+    c3t:'Depremler', c3s:'deprem, Şubat 2023\'ten beri, AFAD verisiyle', c3a:'M7,0 ve M5,0', c3b:'açığa çıkan enerji', cgo:'Demoyu dene →',
+    try_h:'Açmadan önce dene.', try_s:'Her ürün burada çalışıyor. Bir sayıyı değiştir, cevabı izle.',
+    tr_h:'Kamu verisi üzerine kurulu.', tr_s:'Her ürün kaynaklarını sayfasında belirtir; herkes rakamları kontrol edebilir.',
+    f1h:'Kaynaklar sayfada', f1p:'Fiyat ve maaşlar için TÜİK ve Eurostat, fay ve depremler için MTA ve AFAD; her biri kullanıldığı yerde belirtiliyor.',
+    f2h:'Sponsorlar etiketli', f2p:'Sponsorlu kart her zaman işaretlenir; plaj listelerini, enflasyon hesabını veya fay verisini asla değiştirmez.',
+    f3h:'Ücretsiz', f3p:'Üç ürün de ücretsiz kullanılır. Enfarena girdiğin rakamları kendi cihazında tutar.',
+    c_h2:'Bunların üzerine birlikte inşa edelim.', fs:'Türkiye için bağımsız veri ürünleri.', fh1:'Ürünler', fh2:'İş birliği', fh3:'Stüdyo', fl1:'Veri kaynakları', fl2:'Hakkında', fl3:'İletişim',
     c_h:'Ürünlerden biri ilgini mi çekti?', c_b:'Bana mesaj gönder',
     s1:'1. Hangi ürünler?', s2:'2. Ne tür bir iş birliği?', s3:'3. Sen kimsin? (isteğe bağlı)',
     o_t:'Plaj ve seyahat', o_e:'Bütçe ve maaş', o_f:'Ev ve güvenlik',
@@ -453,7 +552,7 @@ footer{border-top:1px solid var(--line);padding-bottom:28px}
   const nf = () => new Intl.NumberFormat(lang === 'tr' ? 'tr-TR' : 'en-GB', {maximumFractionDigits:0});
 
   /* ---------- hero display ---------- */
-  const words = [{w:'TOWELTAX',c:C.peach,h:'#toweltax'},{w:'ENFARENA',c:C.lilac,h:'#enfarena'},{w:'FAYATLAS',c:C.sky,h:'#fayatlas'},{w:'DOLAPTA',c:null,h:'#toweltax'}];
+  const words = [{w:'TOWELTAX',c:C.peach,h:'#toweltax'},{w:'ENFARENA',c:C.lilac,h:'#enfarena'},{w:'FAYATLAS',c:C.sky,h:'#fayatlas'},{w:'DOLAPTA',c:null,h:'#products'}];
   const hc = $('#hc'), hx = hc.getContext('2d');
   const qBtns = $$('.q');
   let HW = 0, HH = 0, step = 6, sets = [], P = [], cur = 3;
@@ -662,6 +761,24 @@ footer{border-top:1px solid var(--line);padding-bottom:28px}
     const subj = (lang === 'tr' ? 'Sponsorluk: ' : 'Sponsorship: ') + p;
     location.href = 'mailto:burak@black.com?subject=' + encodeURIComponent(subj);
   }));
+
+  /* ---------- product tabs ---------- */
+  const tabIds = ['toweltax','enfarena','fayatlas'];
+  const openTab = (k, scroll) => {
+    $$('.tabs button').forEach(b => b.setAttribute('aria-selected', String(+b.dataset.t === k)));
+    $$('.panel').forEach(pn => { pn.hidden = +pn.dataset.p !== k; });
+    requestAnimationFrame(() => fields.forEach(f => { f.size(); f.draw(2); }));
+    if (scroll) $('#try').scrollIntoView({behavior: RM ? 'auto' : 'smooth'});
+  };
+  $$('.tabs button').forEach(b => b.addEventListener('click', () => openTab(+b.dataset.t)));
+  $$('[data-go]').forEach(b => b.addEventListener('click', () => openTab(+b.dataset.go, true)));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const k = tabIds.indexOf(a.getAttribute('href').slice(1));
+    if (k < 0) return;
+    e.preventDefault(); openTab(k, true);
+  });
+  { const k = tabIds.indexOf(location.hash.slice(1)); if (k >= 0) openTab(k, true); }
 
   /* ---------- partnership preview tabs ---------- */
   $$('.of').forEach(b => b.addEventListener('click', () => {
